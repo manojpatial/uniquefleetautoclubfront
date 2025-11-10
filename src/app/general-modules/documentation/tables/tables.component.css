@@ -1,0 +1,14 @@
+.table-responsive {
+    height: 200px;
+}
+.table-container {
+    max-height: 200px;
+    padding-right: 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+hr {
+    margin: 0;
+    padding: 0;
+}

@@ -1,0 +1,204 @@
+<h1 class="title">Service Stations</h1>
+<app-breadcrums [data]="breadCrum"></app-breadcrums>
+<div class="row">
+  <!-- <div class="col-md-3 cg-input-group">
+    <label>Title</label>
+    <div class="group">
+      <input type="text" class="cg" [(ngModel)]="searchKeyword"
+        (ngModelChange)="searchKeywordChange($event); filters.page = 1" placeholder="Enter Title to Search" />
+    </div>
+  </div>
+  <div class="col-md-3 cg-input-group">
+    <label>Status</label>
+    <select class="cg" [(ngModel)]="filters.status" (change)="filters.page = 1; search()">
+      <option value="">Select Any</option>
+      <option value="Active">Active</option>
+      <option value="Inactive">Inactive</option>
+    </select>
+  </div> -->
+  <div class="col cg-input-group d-flex justify-content-end align-items-end">
+    <!-- <div class="btn-group" dropdown>
+      <button [disabled]="waiting.search" [ngClass]="waiting.search ? 'in-progress' : ''" type="button"
+        class="cg secondary" (click)="filters.page = 1; search()">
+        Search
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div> -->
+
+    <button type="button" class="cg primary" (click)="openModal(addForm, -1, -1)"
+      *ngIf="api.checkPermissions(['add-service-station'])">Add New</button>
+  </div>
+</div>
+<div class="box">
+  <div class="table-responsive">
+    <table class="cg primary">
+      <thead class="sticky">
+        <tr>
+          <th style="width: 10%">Logo</th>
+          <th style="width: 10%">Title</th>
+          <!-- <th style="width: 10%">Phone</th>
+          <th class="text-center" style="width: 20%">Address</th> -->
+          <th class="text-center" style="width: 10%">Status</th>
+          <th class="text-center" style="width: 18%">Actions</th>
+        </tr>
+      </thead>
+      <tbody *ngIf="dataStatus === 'fetching'" [appSkeletonTabelLoader]="loaderOptions"></tbody>
+      <tbody *ngIf="serviceStationsList.length > 0">
+        <tr *ngFor="let d of serviceStationsList; let i = index">
+          <td>
+            <img class="thumbnail-image" [defaultImage]="spinnerSVG" [lazyLoad]="ds.downloadLogo(d.id)" />
+          </td>
+          <td>
+            {{ d.title }}
+          </td>
+          <!-- <td> {{ d.phone }}</td>
+
+          <td class="d-flex justify-content-center align-items-center">
+            <app-read-more *ngIf="d.address !== null" [text]="d.address" [maxLength]="50"></app-read-more>
+          </td> -->
+          <td class="text-center" style="width: 10%">
+            <div *ngIf="d.status === 'Inactive'" class="cg-badge sm warning">Inactive</div>
+            <div *ngIf="d.status === 'Active'" class="cg-badge sm success">Active</div>
+          </td>
+          <td class="text-center" style="width: 18%">
+            <button class="cg sm m-1 primary" type="button" (click)="openModal(addForm, d.id, i)"
+              *ngIf="api.checkPermissions(['update-service-station'])">
+              <i class="fa fa-edit"></i>
+            </button>
+            <button style="width: 65px"
+              *ngIf="d.status === 'Active' && api.checkPermissions(['deactivate-service-station'])" type="button"
+              (click)="statusConfirmingModal(ChangeStatusInactive, d.id, i, 'Inactive')"
+              class="sm cg btn-mr m-1 warning ms-1">Deactivate</button>
+            <button style="width: 65px"
+              *ngIf="d.status === 'Inactive' && api.checkPermissions(['activate-service-station'])" type="button"
+              (click)="statusConfirmingModal(ChangeStatusActive, d.id, i, 'Active')"
+              class="sm cg btn-mr success m-1">Activate</button>
+            <button class="cg sm m-1 danger" type="button" (click)="confirmDelModal(confirmDel, d.id, i)"
+              *ngIf="api.checkPermissions(['delete-service-station'])">
+              <i class="fa fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+      <tbody *ngIf="dataStatus === 'done' && serviceStationsList.length === 0">
+        <tr>
+          <td colspan="6">
+            <app-no-data-found></app-no-data-found>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<app-ipagination [pagination]="pagination" [activePage]="filters.page" (pageChangeEvent)="setPagination($event)"
+  *ngIf="dataStatus === 'done'"></app-ipagination>
+
+<ng-template #addForm>
+  <div class="modal-body">
+    <h2 class="modal-title pull-left">{{ modalTitle }}</h2>
+    <form [formGroup]="dataForm" (ngSubmit)="save(f)" #f="ngForm">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="photo_upload">
+            <label>
+              <input type="file" id="thubnail-file" (change)="openThumbnailModal($event, thumbnailModal)" />
+              <div class="upload_photo" (click)="browseThumbnailImage()">
+                <label class="custom-file-upload" *ngIf="thumbnailImage === ''">
+                  <img [defaultImage]="spinnerSVG" [lazyLoad]="ds.downloadLogo(selectedService.id)"
+                    alt="Image Not Found" border-radius="10%" />
+                </label>
+                <img class="thumbnail-image" *ngIf="thumbnailImage !== ''" [src]="thumbnailImage" border-radius="10%" />
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="col-md-12">
+          <div class="cg-input-group">
+            <label> Title<span class="mendatory">*</span></label>
+            <input formControlName="title" class="cg mt-0" placeholder="Enter Title"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+            <div *ngIf="ui.checkErrors(g.title, f)" class="errors">
+              <p *ngIf="g.title.errors?.required">Title is required</p>
+            </div>
+            <!-- <label>Phone<span class="mendatory">*</span></label>
+            <input type="number" formControlName="phone" class="cg mt-0" placeholder="Enter Phone"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+            <div *ngIf="ui.checkErrors(g.phone, f)" class="errors">
+              <p *ngIf="g.phone.errors?.required">Phone is required</p>
+            </div>
+            <label class="mb-0">Address<span class="mendatory">*</span></label>
+            <textarea formControlName="address" cols="20" rows="5" class="cg mt-0" placeholder="Enter Address"
+              [ngClass]="{ 'form-submitted': f.submitted }"></textarea>
+            <div *ngIf="ui.checkErrors(g.address, f)" class="errors">
+              <p>Address is required</p>
+            </div> -->
+          </div>
+        </div>
+
+      </div>
+      <button type="submit" class="cg primary btn-mr" [disabled]="loginLoading"
+        [ngClass]="loginLoading ? 'in-progress' : ''">Save <span></span><span></span><span></span></button>
+      <button type="button" class="cg warning" (click)="cancelButton(f)">Cancel</button>
+    </form>
+  </div>
+</ng-template>
+
+<ng-template #confirmDel>
+  <div class="modal-body text-center">
+    <h2 class="primary">Confirmation</h2>
+    <p>Do you want to Delete?</p>
+    <button [disabled]="waiting.save" [ngClass]="{ 'in-progress': waiting.save }" type="button" class="cg primary"
+      (click)="delete()">
+      Yes
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <button type="button" class="cg warning ms-2" (click)="modalRef.hide()">No</button>
+  </div>
+</ng-template>
+
+<ng-template #ChangeStatusActive>
+  <div class="modal-body text-center">
+    <h2 class="primary">Confirmation</h2>
+    <p>Are you sure that you want change the status to Active?</p>
+    <button type="button" class="cg primary" (click)="changeStatusActive()"
+      [disabled]="waiting.userStatus[this.selectedIndex]"
+      [ngClass]="waiting.userStatus[this.selectedIndex] ? 'in-progress' : ''">
+      <div class="loading-dots">Yes <span></span><span></span><span></span></div>
+    </button>
+    <button type="button" class="cg warning ms-2" (click)="modalRef.hide()">No</button>
+  </div>
+</ng-template>
+
+<ng-template #ChangeStatusInactive>
+  <div class="modal-body text-center">
+    <h2 class="primary">Confirmation</h2>
+    <p>Are you sure that you want change the status to Inactive?</p>
+    <button type="button" class="cg primary" (click)="changeStatusInactive()"
+      [disabled]="waiting.userStatus[this.selectedIndex]"
+      [ngClass]="waiting.userStatus[this.selectedIndex] ? 'in-progress' : ''">
+      <div class="loading-dots">Yes <span></span><span></span><span></span></div>
+    </button>
+    <button type="button" class="cg warning ms-2" (click)="modalRef.hide()">No</button>
+  </div>
+</ng-template>
+<ng-template #thumbnailModal>
+  <div class="modal-header">
+    <h5 class="modal-title">Choose Image</h5>
+  </div>
+
+  <div class="modal-body">
+    <image-cropper [imageChangedEvent]="thmbnailChangedEvent" [maintainAspectRatio]="true" [aspectRatio]="1 / 1"
+      (imageCropped)="croppedThumbnail = $event.blob"> </image-cropper>
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="cg primary btn-mr" (click)="cropComplete()">Save</button>
+    <button type="button" class="cg warning" (click)="thumbnailModalRef.hide()">Cancel</button>
+  </div>
+</ng-template>

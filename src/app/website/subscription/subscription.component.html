@@ -1,0 +1,50 @@
+<div class="main-body">
+  <div class="main-heading">Plans</div>
+  <div
+    class="subscription-list-wrapper"
+    *ngIf="!isLoading && planList.length != 0"
+  >
+    <div class="sub" *ngFor="let plan of planList; let i = index">
+      <div class="title">
+        {{ plan.title }}
+      </div>
+      <div class="price">
+        ${{ plan.price }}<span class="period"> / Month</span>
+      </div>
+      <div class="main-btn">
+        <button
+          [class.in-progress]="inprogress[i]"
+          [class.disabled]="checkPlanExist(plan.id)"
+          (click)="subscribe(plan.id, i)"
+        >
+          Get Started Now
+          <span></span> 
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+      <div class="desc">
+        {{ plan.description }}
+      </div>
+      <div class="more-link">
+        <span
+          routerLink="/subscription/stations"
+          [queryParams]="{
+            id: plan.id
+          }"
+          >View Service Stations List</span
+        >
+      </div>
+    </div>
+  </div>
+  <div
+    class="no-data-found"
+    *ngIf="!isLoading && planList.length == 0"
+    style="margin-top: 40px"
+  >
+    <app-page-not-found></app-page-not-found>
+  </div>
+  <div class="lodder" *ngIf="isLoading">
+    <app-component-loader></app-component-loader>
+  </div>
+</div>

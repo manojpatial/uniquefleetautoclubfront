@@ -1,0 +1,53 @@
+<app-header></app-header>
+<section class="change-pass-section">
+  <div class="change-pass-container">
+    <h1 class="mb-2 text-center contact-us-heading">Customer Support</h1>
+
+    <form [formGroup]="formData" #f="ngForm">
+      <div class="col">
+        <div class="col-md-4 mb-2 cg-input-group pb-1 centered">
+          <label class="mb-0 mt-0 label"
+            >Title<span class="mendatory">*</span></label
+          >
+          <input
+            type="text"
+            class="input-style"
+            formControlName="title"
+            placeholder="Enter Title"
+          />
+          <div *ngIf="ui.checkErrors(g['title'], f)" class="errors">
+            <p *ngIf="g['title'].errors?.['required']">Title is required</p>
+          </div>
+        </div>
+
+        <div class="col-md-4 mt-2 mb-4 cg-input-group pb-1 centered">
+          <label class="mb-0 mt-0 label"
+            >Message <span class="mendatory">*</span></label
+          >
+          <textarea
+            formControlName="message"
+            class="input-style fadeIn"
+            rows="6"
+            placeholder="Enter message"
+          ></textarea>
+          <div *ngIf="ui.checkErrors(g['message'], f)" class="errors">
+            <p *ngIf="g['message'].errors?.['required']">Message is required</p>
+          </div>
+        </div>
+
+        <div class="col-md-4 mt-2 mb-4 cg-input-group pb-1 centered action-btn">
+          <button
+            [disabled]="formData.invalid"
+            class="box gold-box"
+            style="width: 50%"
+            [ngClass]="waiting.search ? 'in-progress' : ''"
+            (click)="onSubmit()"
+          >
+            Submit
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+<app-footer></app-footer>

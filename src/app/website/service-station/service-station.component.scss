@@ -1,0 +1,185 @@
+$primary-color: #193F54;
+$secondary-color: #164B84;
+$font-color: #6A6A6A;
+$dark-gray: #484848;
+$light-bg: #EEF8FF;
+
+
+.body-wrapper::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100%;
+    background-image: url('/assets/images/car-work.jpg');
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.5;
+    z-index: -1;
+}
+
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Karla';
+    background-color: #f0f0f0;
+}
+
+.container {
+    display: flex;
+    height: calc(100% - 20px);
+    padding-top: 20px;
+    // box-shadow: 0 4px 30px rgba(12, 143, 233, 0.2);
+    gap: 15px;
+}
+
+.left-panel {
+    width: 35%;
+    // background-color: #fff;
+    background: rgba(255, 255, 255, 0.9215686275);
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+
+}
+
+.right-panel {
+    width: 65%;
+    //background-color: #e0e0ff;
+    position: relative;
+    // padding-left: 30px;
+    // background-color: #fff;
+    background: rgba(255, 255, 255, 0.9215686275);
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    border: 1px solid #ddd;
+    border-radius: 7px;
+
+}
+
+.text-container {
+    display: inline;
+}
+
+.content {
+    margin-top: 50px;
+    margin-bottom: 15px;
+}
+
+.content p {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 42.08px;
+    text-align: center;
+    color: #4c4c4c;
+    padding-bottom: 8px;
+}
+
+.service-station {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding: 9px 0;
+    cursor: pointer;
+}
+
+.service-station:first-child {
+    border-top: 1px solid #ddd;
+}
+
+.service-logo {
+    width: 50px;
+    height: 50px;
+    margin-right: 20px;
+}
+
+.service-info {
+    padding-left: 10px;
+}
+
+.service-info h3 {
+    margin: 0;
+    color: #193F54;
+    font-size: 18px;
+}
+
+.service-info p {
+    margin: 5px 0;
+    color: #484848;
+}
+
+.thumbnail-image {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.search-bar-container {
+    // position: absolute;
+    // top: 40px;
+    // // left: 50%;
+    // left: 24%;
+    //transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    background-color: #f9f9f9;
+    /* Light background */
+    border: 1px solid #ddd;
+    /* Light border */
+    border-radius: 25px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 0px 10px;
+    // width: 26%;
+}
+
+.search-bar {
+    border: none;
+    outline: none;
+    flex: 1;
+    padding: 10px;
+    border-radius: 25px;
+    font-size: 16px;
+    background-color: transparent;
+}
+
+.search-icon {
+    margin-left: 10px;
+    color: #484848;
+    font-size: 18px;
+}
+
+
+.loader {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 80px;
+}
+
+#map {
+    height: calc(100vh - 200px);
+    border-radius: 7px;
+}
+
+.service-station-container {
+    padding-top: 20px;
+    max-height: 50vh;
+    overflow-y: auto;
+    padding-right: 13px;
+}
+
+.no-service {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+
+    p {
+        font-size: 30px;
+    }
+}

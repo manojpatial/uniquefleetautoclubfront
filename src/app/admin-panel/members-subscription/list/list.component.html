@@ -1,0 +1,127 @@
+<h1 class="title">Member Subscriptions</h1>
+<app-breadcrums [data]="breadCrum"></app-breadcrums>
+<div class="col-md-12 col-12">
+    <div class="row">
+        <div class="col-md-4">
+            <p><strong>Name:</strong> {{memberDetail.firstName}} {{memberDetail.lastName}}</p>
+        </div>
+        <div class="col-md-4">
+            <p><strong>Email:</strong> {{memberDetail.email}}</p>
+        </div>
+        <div class="col-md-4">
+            <p><strong>Phone:</strong> {{memberDetail.phone}}</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <p><strong>State:</strong> {{memberDetail?.state?.name}}</p>
+        </div>
+        <div class="col-md-4">
+            <p><strong>City:</strong> {{memberDetail?.city}}</p>
+        </div>
+        <div class="col-md-4">
+            <p><strong>Zip Code:</strong> {{memberDetail.zip}}</p>
+        </div>
+    </div>
+</div>
+<!-- <div class="d-flex justify-content-start align-items-end">
+    <div class="cg-input-group search-field">
+        <label>Name Or Email</label>
+        <div class="group">
+            <input type="text" class="cg mt-0" [(ngModel)]="searchKeyword" (ngModelChange)="searchKeywordChange($event)"
+                placeholder="Name Or Email" />
+        </div>
+    </div>
+    <div class="post">
+        <button [disabled]="waiting.search" [ngClass]="waiting.search ? 'in-progress' : ''" type="button"
+            class="cg secondary search-field" (click)="filters.page = 1; search()">
+            Search
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</div> -->
+
+<div class="box">
+    <div class="table-responsive">
+        <table class="cg primary">
+            <thead class="sticky">
+                <tr>
+                    <th class="text-center">Subscription Date</th>
+                    <!-- <th class="text-center" style="width: 20%">Start Date</th> -->
+                    <th class="text-center" style="width: 20%">End Date</th>
+                    <th class="text-center" style="width: 20%">Title</th>
+                    <th class="text-center" style="width: 20%">Price</th>
+                    <th class="text-center" style="width: 20%">Car Details</th>
+                    <th class="text-center" style="width: 20%">Action</th>
+                </tr>
+            </thead>
+            <tbody *ngIf="dataStatus === 'fetching'" [appSkeletonTabelLoader]="loaderOptions"></tbody>
+            <tbody *ngIf="subscriptionList.length > 0 && dataStatus === 'done'">
+                <tr *ngFor="let d of subscriptionList; let i = index">
+                    <td class="text-center">{{ d.created_at | df }}<br>{{ d.created_at | time }}</td>
+                    <!-- <td class="text-center">{{ d.startDate | df }}</td> -->
+                    <td class="text-center">{{ d.endDate | df }}</td>
+                    <td class="text-center">{{ d?.plan?.title }}</td>
+                    <td class="text-center">${{ d.amount }}</td>
+                    <td>
+                        <strong>Make:</strong>
+                        {{ d?.car?.make}}<br />
+                        <strong>Model:</strong>
+                        {{ d?.car?.model}}<br />
+                        <strong>Year:</strong>
+                        {{ d?.car?.year}}<br />
+                        <strong>Vin:</strong>
+                        {{ d?.car?.vin}}<br />
+                    </td>
+                    <td class="text-center">
+                        <button class="cg primary sm m-1" type="button" (click)="openModal(addForm, d.id, i)"
+                            *ngIf="api.checkPermissions(['update-subscription'])">
+                            <i class="fa fa-edit"></i>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+            <tbody *ngIf="dataStatus === 'done' && subscriptionList.length === 0">
+                <tr>
+                    <td colspan="6">
+                        <app-no-data-found></app-no-data-found>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<app-ipagination [pagination]="pagination" [activePage]="filters.page" (pageChangeEvent)="setPagination($event)"
+    *ngIf="dataStatus === 'done'"></app-ipagination>
+<ng-template #addForm>
+    <div class="modal-body">
+        <h2 class="modal-title pull-left">{{ modalTitle }}</h2>
+        <form [formGroup]="dataForm" (ngSubmit)="save(f)" #f="ngForm">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="cg-input-group">
+                        <label>End Date<span class="mendatory">*</span></label>
+                        <input type="text" class="cg mt-0" placeholder="End date" formControlName="endDate" bsDatepicker
+                            [bsConfig]="{
+                          showWeekNumbers: false
+                        }">
+                    </div>
+                    <div *ngIf="ui.checkErrors(g['endDate'], f)" class="errors">
+                        <p *ngIf="g['endDate'].errors?.['required']">End Date is required</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-3">
+                <button type="submit" class="cg primary mx-1" [disabled]="waiting.save"
+                    [ngClass]="waiting.save ? 'in-progress' : ''">
+                    Save <span></span><span></span><span></span>
+                </button>
+                <button type="button" class="cg warning" (click)="cancelButton(f)">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+</ng-template>

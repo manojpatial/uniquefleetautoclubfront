@@ -1,0 +1,167 @@
+.pad-right-zero {
+    padding-right: 0;
+}
+.text-block {
+  width: 125;
+  white-space: nowrap; 
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.students-list {
+    width: 100%;
+    overflow: auto;
+    border-radius: 5px;
+    height: calc(100vh - 125px);
+    .image-wrapper {
+        text-align: center;
+        img {
+            width: 90px;
+        }
+    }
+    .tile {
+        background-color: white;
+        padding: 10px 5px;
+        margin: 0px 2px;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: flex-start;
+        border-radius: 8px;
+        cursor: pointer;
+        &:hover {
+            background-color: #fafafa;
+        }
+        &.active {
+            background-color: #b6c9ff;
+        }
+        img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+        .details {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            margin-left: 10px;
+            .name-last-sms {
+                h1 {
+                    font-size: 12px;
+                    text-transform: capitalize;
+                }
+                p {
+                    font-size: 10px;
+                }
+            }
+            .time-notification {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-end;
+                h3 {
+                    font-size: 10px;
+                    font-weight: normal;
+                    color: grey;
+                    margin-bottom: 3px;
+                }
+                .color-block {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    width: 21px;
+                    height: 21px;
+                    border-radius: 50%;
+                    background-color: #15c550;
+                    font-size: 11px;
+                    text-align: center;
+                    color: white;
+                }
+            }
+        }
+    }
+}
+.messages-list {
+    // width: 100%;
+    overflow: auto;
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 5px;
+    height: calc(100vh - 220px);
+    margin-bottom: 10px;
+    margin-left: 10px;
+    h1 {
+        text-align: center;
+        margin-top: 100px;
+    }
+    .message {
+        width: fit-content;
+        max-width: 80%;
+        min-width: 280px;
+        margin: 0 0 15px 0;
+        padding: 10px;
+        border-radius: 10px;
+        .body {
+            margin: 0;
+        }
+        .meta {
+            text-align: right;
+            margin-left: auto;
+            font-size: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            p {
+                margin: 0;
+            }
+        }
+    }
+    .message.Admin {
+        background-color: #eee;
+        margin-left: auto;
+      }
+    
+      .message.Seller {
+        background-color: #c6d8ff;
+      }
+    
+      .message.Buyer {
+        background-color: #c6d8ff;
+      }
+}
+.new-message-container {
+    margin-left: 10px;
+    background-color: #fff;
+    padding: 10px;
+    border-radius: 5px;
+    // width: 100%;
+    h1 {
+        text-align: center;
+        margin: 57px;
+    }
+    .send-sms-container {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        .text-area {
+            width: 82%;
+        }
+        .btn {
+            width: 17%;
+        }
+    }
+}
+.single-chat-delete > i {
+    display: none;
+}
+.message:hover .single-chat-delete > i {
+    display: block;
+    padding: 8px;
+    background-color: var(--ap-danger);
+    border-radius: 20px;
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+}
+.btn-mr {
+    margin-right: 5px;
+}

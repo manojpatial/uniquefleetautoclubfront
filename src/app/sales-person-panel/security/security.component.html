@@ -1,0 +1,183 @@
+<h1 class="title">Security</h1>
+<app-breadcrums [data]="breadCrum"></app-breadcrums>
+<div class="main-container">
+  <div class="box">
+    <div class="detail" *ngIf="!isLoading; else loader">
+      <div class="header">
+
+        <div class="actions">
+          <!-- <button class="cg primary" (click)="enableForm()">Edit</button> -->
+        </div>
+      </div>
+
+      <div>
+        <form [formGroup]="dataForm" (ngSubmit)="submitForm(f)" #f="ngForm">
+          <div class="row" style="margin-bottom: 20px;">
+            <div class="col-md-12 col-12">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="cg-input-group">
+                    <label>First Name<span class="mendatory">*</span></label>
+                    <input type="text" formControlName="firstName" class="cg mt-0" placeholder="Enter last name"
+                      [ngClass]="{ 'form-submitted': f.submitted }" />
+                  </div>
+                  <div *ngIf="ui.checkErrors(g['firstName'], f)" class="errors">
+                    <p *ngIf="g['firstName'].errors?.['required']">
+                      First Name is required
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="cg-input-group">
+                    <label>Last Name<span class="mendatory">*</span></label>
+                    <input type="text" formControlName="lastName" class="cg mt-0" placeholder="Enter last name"
+                      [ngClass]="{ 'form-submitted': f.submitted }" />
+                  </div>
+                  <div *ngIf="ui.checkErrors(g['lastName'], f)" class="errors">
+                    <p *ngIf="g['lastName'].errors?.['required']">
+                      Last Name is required
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="cg-input-group">
+                    <label>Email<span class="mendatory">*</span></label>
+                    <input type="text" formControlName="email" class="cg mt-0" placeholder="Enter email"
+                      [ngClass]="{ 'form-submitted': f.submitted }" />
+                  </div>
+                  <div *ngIf="ui.checkErrors(g['email'], f)" class="errors">
+                    <p *ngIf="g['email'].errors?.['required']">
+                      Email is required
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="cg-input-group">
+                    <label>Phone<span class="mendatory">*</span></label>
+                    <input type="text" formControlName="phone" class="cg mt-0" placeholder="Enter phone"
+                      [ngClass]="{ 'form-submitted': f.submitted }" />
+                  </div>
+                  <div *ngIf="ui.checkErrors(g['phone'], f)" class="errors">
+                    <p *ngIf="g['phone'].errors?.['required']">
+                      Phone is required
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="cg-input-group">
+                    <label style="text-align: left;">State<span class="mendatory">*</span></label>
+                    <select formControlName="stateId" class="cg mt-0">
+                      <option value="null">Select state</option>
+                      <option *ngFor="let state of stateList" [value]="state.id">{{ state.name }}</option>
+                    </select>
+                    <div *ngIf="ui.checkErrors(g['stateId'], f)" class="errors">
+                      <p *ngIf="g['stateId'].errors?.['required']">
+                        State is required
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="cg-input-group">
+                    <label style="text-align: left;">City<span class="mendatory">*</span></label>
+                    <input type="text" formControlName="city" class="cg mt-0" placeholder="Enter City"
+                      [ngClass]="{ 'form-submitted': f.submitted }" />
+                  </div>
+                  <div *ngIf="ui.checkErrors(g['city'], f)" class="errors">
+                    <p *ngIf="g['city'].errors?.['required']">
+                      City is required
+                    </p>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="cg-input-group">
+                    <label style="text-align: left;">Zip Code<span class="mendatory">*</span></label>
+                    <input type="text" formControlName="zip" class="cg mt-0" placeholder="Enter zip code"
+                      [ngClass]="{ 'form-submitted': f.submitted }" />
+                  </div>
+                  <div *ngIf="ui.checkErrors(g['zip'], f)" class="errors">
+                    <p *ngIf="g['zip'].errors?.['required']">
+                      Zip Code is required
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="cg-input-group">
+                    <label style="text-align: left;">Referral Rate<span class="mendatory">*</span></label>
+                    <input type="number" formControlName="referralRate" class="cg mt-0"
+                      placeholder="Enter referral rate" [ngClass]="{ 'form-submitted': f.submitted }" />
+                  </div>
+                  <div *ngIf="ui.checkErrors(g['referralRate'], f)" class="errors">
+                    <p *ngIf="g['referralRate'].errors?.['required']">
+                      Referral Rate is required
+                    </p>
+                    <p *ngIf="g['referralRate'].errors?.['min']">
+                      Referral Rate must be at least 1
+                    </p>
+                    <p *ngIf="g['referralRate'].errors?.['max']">
+                      Referral Rate cannot exceed 999999.99
+                    </p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+          <div class="col-12 d-flex justify-content-end action-btns">
+            <button type="button" class="cg warning" routerLink="/sales-person/dashboard">Cancel</button>
+
+            <button type="submit" class="cg primary lg ms-2" [disabled]="waiting.save"
+              [ngClass]="{ 'in-progress': waiting.save }">
+              Save
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+            <div class="cg primary lg ms-2">
+              <button type="button" class="cg primary lg" (click)="openModal(addNewPassword)">Change Password</button>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+    <ng-template #loader>
+      <div class="loader">
+        <img src="/assets/images/rolling-main.svg" alt="spinner" />
+      </div>
+    </ng-template>
+  </div>
+</div>
+<ng-template #addNewPassword>
+  <div class="modal-body">
+    <h2 class="primary" style="margin-bottom: 20px;">Change Password</h2>
+    <form [formGroup]="changePasswordForm" (ngSubmit)="changePassword(changePasswordForm)" #f="ngForm">
+      <div class="row">
+        <div class="col-md-12 cg-input-group pb-1">
+          <input type="password" class="cg" formControlName="oldPassword" placeholder="Old Password" />
+        </div>
+        <div class="col-md-12 cg-input-group pb-1">
+          <input type="password" class="cg fadeIn" formControlName="newPassword" placeholder="New Password" />
+        </div>
+        <div class="col-md-12 cg-input-group pb-1">
+          <input type="password" class="cg fadeIn" formControlName="newPassword_confirmation"
+            placeholder="Confirm Password" />
+        </div>
+        <div class="col-md-12 btns-div">
+          <button type="button" class="cg warning ms-2" (click)="cancelModal(f)">
+            Cancel
+          </button>
+          <button type="submit" class="cg primary ms-2" [class.in-progress]="inprogress">
+            Change Password
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </form>
+
+  </div>
+</ng-template>

@@ -1,0 +1,247 @@
+<h1 class="title">Bank Details</h1>
+<app-breadcrums [data]="breadCrum"></app-breadcrums>
+<div class="d-flex justify-content-end align-items-end">
+  <div class="cg-input-group">
+    <button class="cg primary" [disabled]="dataStatus == 'fetching'" (click)="openModal(addForm, -1, -1)">
+      Add New
+    </button>
+  </div>
+</div>
+<div class="box">
+  <div class="table-responsive">
+    <table class="cg primary">
+      <thead class="sticky">
+        <tr>
+          <!-- <th class="text-center" >Seller Detail</th> -->
+          <th class="text-center" >Account Title</th>
+          <th class="text-center" >Account No</th>
+          <th class="text-center" >Connection Status</th>
+          <!-- <th class="text-center" >Stripe Customer ID</th> -->
+          <th class="text-center">Status</th>
+          <th class="text-center">Action</th>
+        </tr>
+      </thead>
+      <tbody *ngIf="dataStatus === 'fetching'" [appSkeletonTabelLoader]="loaderOptions"></tbody>
+
+      <tbody *ngIf="bankDetailList.length > 0 && dataStatus === 'done'">
+        <tr *ngFor="let d of bankDetailList; let i = index">
+          <!-- <td class="text-center">
+              <strong>Name:</strong>
+              {{ (d.firstName ? d.firstName + ' ' : '') + (d.lastName ? d.lastName : '') || "--" }}<br />
+              <strong>Email:</strong>
+              {{ d.email ? d.email : "--" }}<br />
+          </td> -->
+          <td class="text-center">
+         {{d.accountTitle}}
+          </td>
+          <td class="text-center">
+            {{d.accountNo}}
+          </td>
+        
+            <td class="text-center">
+              <div *ngIf="d.connectionStatus === 'Connected'" class="cg-badge success">
+               Connected
+              </div>
+              <div *ngIf="d.connectionStatus === 'Pending'" class="cg-badge warning">
+                Pending
+              </div>
+              <div *ngIf="d.connectionStatus === 'Failed'" class="cg-badge danger">
+                Failed
+              </div>
+            </td>
+          <!-- <td class="text-center">
+            {{d.stripeCustomerId }}
+          </td> -->
+          <td class="text-center">
+            <div *ngIf="d.status === 'inactive'" class="cg-badge warning">
+              Inactive
+            </div>
+            <div *ngIf="d.status === 'active'" class="cg-badge success">
+              Active
+            </div>
+          </td>
+          <td class="text-center">
+            
+            <button style="width: 65px"
+              *ngIf="d.status === 'active' "type="button"
+              (click)="statusConfirmingModal(changeStatusInactive, d.id, i, 'Inactive')"
+              class="sm cg btn-mr m-1 warning m-1">Deactivate</button>
+            <button style="width: 65px"
+              *ngIf="d.status === 'inactive'" type="button"
+              (click)="statusConfirmingModal(changeStatusActive, d.id, i, 'Active')"
+              class="sm cg btn-mr success m-1">Activate</button>
+          </td>
+        </tr>
+      </tbody>
+      <tbody *ngIf="dataStatus === 'done' && bankDetailList.length === 0">
+        <tr>
+          <td colspan="5">
+            <app-no-data-found></app-no-data-found>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<app-ipagination [pagination]="pagination" [activePage]="filters.page" (pageChangeEvent)="setPagination($event)"
+  *ngIf="dataStatus === 'done'"></app-ipagination>
+
+<ng-template #addForm>
+  <div class="modal-body">
+    <h2 class="modal-title pull-left">{{ modalTitle }}</h2>
+    <form [formGroup]="dataForm" (ngSubmit)="save(f)" #f="ngForm">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="cg-input-group">
+              <label for="accountTitle">Account Title<span class="mendatory">*</span></label>
+              <input type="text" id="accountTitle" formControlName="accountTitle" class="cg mt-0" placeholder="Enter Account Title"
+                [ngClass]="{ 'form-submitted': f.submitted }" />
+            </div>
+            <div *ngIf="ui.checkErrors(g['accountTitle'], f)" class="errors">
+              <p *ngIf="g['accountTitle'].errors?.['required']">Account Title is required</p>
+            </div>
+          </div>
+          <!-- <div class="col-md-6">
+            <div class="cg-input-group">
+              <label for="firstName">First Name<span class="mendatory">*</span></label>
+              <input type="text" id="firstName" formControlName="firstName" class="cg mt-0" placeholder="Enter First Name"
+                [ngClass]="{ 'form-submitted': f.submitted }" />
+            </div>
+            <div *ngIf="ui.checkErrors(g['firstName'], f)" class="errors">
+              <p *ngIf="g['firstName'].errors?.['required']">First Name is required</p>
+            </div>
+          </div> -->
+          <div class="col-md-6">
+            <div class="cg-input-group">
+              <label for="accountNo">Account Number<span class="mendatory">*</span></label>
+              <input type="text" id="accountNo" formControlName="accountNo" class="cg mt-0" placeholder="Enter Account Number"
+                [ngClass]="{ 'form-submitted': f.submitted }" />
+            </div>
+            <div *ngIf="ui.checkErrors(g['accountNo'], f)" class="errors">
+              <p *ngIf="g['accountNo'].errors?.['required']">Account Number is required</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- <div class="row">
+          <div class="col-md-6">
+            <div class="cg-input-group">
+              <label for="lastName">Last Name<span class="mendatory">*</span></label>
+              <input type="text" id="lastName" formControlName="lastName" class="cg mt-0" placeholder="Enter Last Name"
+                [ngClass]="{ 'form-submitted': f.submitted }" />
+            </div>
+            <div *ngIf="ui.checkErrors(g['lastName'], f)" class="errors">
+              <p *ngIf="g['lastName'].errors?.['required']">Last Name is required</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="cg-input-group">
+              <label for="email">Email<span class="mendatory">*</span></label>
+              <input type="email" id="email" formControlName="email" class="cg mt-0" placeholder="Enter Email"
+                [ngClass]="{ 'form-submitted': f.submitted }" />
+            </div>
+            <div *ngIf="ui.checkErrors(g['email'], f)" class="errors">
+              <p *ngIf="g['email'].errors?.['required']">Email is required</p>
+              <p *ngIf="g['email'].errors?.['email']">Invalid email format</p>
+            </div>
+          </div>
+        </div> -->
+        <div class="row">
+          <!-- <div class="col-md-6">
+            <div class="cg-input-group">
+              <label for="stripeAccountId">Stripe Account ID<span class="mendatory">*</span></label>
+              <input type="text" id="stripeAccountId" formControlName="stripeAccountId" class="cg mt-0" placeholder="Enter Stripe Account ID"
+                [ngClass]="{ 'form-submitted': f.submitted }" />
+            </div>
+            <div *ngIf="ui.checkErrors(g['stripeAccountId'], f)" class="errors">
+              <p *ngIf="g['stripeAccountId'].errors?.['required']">Stripe Account ID is required</p>
+            </div>
+          </div> -->
+     
+        </div>
+        
+        <div class="row">
+          <!-- <div class="col-md-6">
+            <div class="cg-input-group">
+              <label for="stripeCustomerId">Stripe Customer ID<span class="mendatory">*</span></label>
+              <input type="text" id="stripeCustomerId" formControlName="stripeCustomerId" class="cg mt-0" placeholder="Enter Stripe Customer ID"
+                [ngClass]="{ 'form-submitted': f.submitted }" />
+            </div>
+            <div *ngIf="ui.checkErrors(g['stripeCustomerId'], f)" class="errors">
+              <p *ngIf="g['stripeCustomerId'].errors?.['required']">Stripe Customer ID is required</p>
+            </div>
+          </div> -->
+          <div class="col-md-6">
+            <div class="cg-input-group">
+              <label>Description<span class="mendatory">*</span></label>
+              <textarea placeholder="Description..." class="cg" rows="2" cols="10" formControlName="description"
+                [ngClass]="{ 'form-submitted': f.submitted }"></textarea>
+  
+            </div>
+            <div *ngIf="ui.checkErrors(g['description'], f)" class="errors">
+              <p *ngIf="g['description'].errors?.['required']">Description is required</p>
+            </div>
+          </div>
+        </div>
+      <div class="mt-3">
+        <button type="submit" class="cg primary mx-1" [disabled]="waiting.save"
+          [ngClass]="waiting.save ? 'in-progress' : ''">Save
+          <span></span><span></span><span></span>
+        </button>
+        <button type="button" class="cg warning" (click)="cancelButton(f)">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</ng-template>
+
+<ng-template #confirmDel>
+  <div class="modal-body text-center">
+    <p>Are you sure that you want to delete State?</p>
+    <button [disabled]="waiting.save" [ngClass]="{ 'in-progress': waiting.save }" type="button" class="cg primary mx-1"
+      (click)="delete()">
+      Yes
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <button type="button" class="cg warning" (click)="modalRef.hide()">
+      No
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #changeStatusActive>
+  <div class="modal-body text-center">
+    <h2 class="primary">Confirmation</h2>
+    <p>Are you sure that you want change the status to Active?</p>
+    <button type="button" class="cg primary mx-1" (click)="changeStatusToActive()"
+      [disabled]="waiting.userStatus[this.selectedIndex]"
+      [ngClass]="waiting.userStatus[this.selectedIndex] ? 'in-progress' : ''">
+      <div class="loading-dots">
+        Yes <span></span><span></span><span></span>
+      </div>
+    </button>
+    <button type="button" class="cg warning" (click)="modalRef.hide()">
+      No
+    </button>
+  </div>
+</ng-template>
+<ng-template #changeStatusInactive>
+  <div class="modal-body text-center">
+    <h2 class="primary">Confirmation</h2>
+    <p>Are you sure that you want change the status to Inactivate?</p>
+    <button type="button" class="cg primary mx-1" (click)="changeStatusToInactive()"
+      [disabled]="waiting.userStatus[this.selectedIndex]"
+      [ngClass]="waiting.userStatus[this.selectedIndex] ? 'in-progress' : ''">
+      <div class="loading-dots">
+        Yes <span></span><span></span><span></span>
+      </div>
+    </button>
+    <button type="button" class="cg warning btn-mr" (click)="modalRef.hide()">
+      No
+    </button>
+  </div>
+</ng-template>

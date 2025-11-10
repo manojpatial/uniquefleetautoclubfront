@@ -1,0 +1,26 @@
+
+.send-to {
+    display: flex;
+    gap: 50px;
+}
+
+.btn-mr {
+    margin-right: 5px;
+}
+
+.box {
+    height: calc(100vh - 125px);
+    overflow: auto;
+}
+
+.ng-select {
+    margin-top: 0 !important;
+}
+
+.editor {
+    height: calc(64vh - 152px);
+}
+
+quill-editor {
+    height: 500px;
+}

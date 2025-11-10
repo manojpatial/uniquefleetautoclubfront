@@ -1,0 +1,44 @@
+.back-office-panel {
+    $darkStyleColors: (
+        /*'primary': #f6a821,*/
+        'primary': #FFAD00,
+        /*'secondary': #8200fc,
+        'success': #009234,*/
+        'secondary': #7D7D7E,
+        'success':  #57cc99,
+        'danger': #e01e37,
+        'warning': #f7af3e,
+        /*'info': #0485a2,*/
+        'info': #7fc8f8,
+
+        'bg-primary': #333,
+        'bg-primary-contrast': #fff,
+        'bg-secondary':  #cccccc,
+        'bg-secondary-contrast':  #000,
+        'bg-dashboard': dimgrey
+    );
+
+    @each $style, $color in $darkStyleColors {
+        --ap-#{$style}: #{$color};
+        --ap-#{$style}-red: #{red($color)};
+        --ap-#{$style}-green: #{green($color)};
+        --ap-#{$style}-blue: #{blue($color)};
+    }
+
+    // Custom Colors
+    --ap-menu-icon: #ccc;
+    --ap-bg-sidebar: #696969;
+}
+
+.website {
+    --ap-primary: #002475;
+    --ap-secondary: #638ee8;
+    --ap-dark: #222;
+    --ap-light: #333;
+
+    --ap-success: #009234;
+    --ap-danger: #d51c28;
+    /*--ap-warning: #e6a000;*/
+    --ap-warning: #FFAD00;
+    --ap-info: #0485a2;
+}

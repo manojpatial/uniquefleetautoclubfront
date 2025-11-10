@@ -1,0 +1,93 @@
+<h1 class="title">Profile</h1>
+<app-breadcrums [data]="breadCrum"></app-breadcrums>
+<div class="main-container">
+  <div class="box">
+    <div class="detail" *ngIf="!isLoading; else loader">
+      <div class="header">
+
+        <div class="actions">
+          <!-- <button class="cg primary" (click)="enableForm()">Edit</button> -->
+        </div>
+      </div>
+
+      <div>
+        <div class="row">
+          <div class="col-md-4">
+            <div class="cg-input-group">
+              <label class="label">First Name</label>
+              <p class="deatil">{{detail.firstName}}</p>
+            </div>
+
+          </div>
+          <div class="col-md-4">
+            <div class="cg-input-group">
+              <label class="label">Last Name</label>
+              <p class="deatil">{{detail.lastName}}</p>
+            </div>
+
+          </div>
+          <div class="col-md-4">
+            <div class="cg-input-group">
+              <label class="label">Email</label>
+              <p class="deatil">{{detail.email}}</p>
+            </div>
+
+          </div>
+          <div class="col-md-4">
+            <div class="cg-input-group">
+              <label class="label">Phone</label>
+              <p class="deatil">{{detail.phone}}</p>
+            </div>
+
+          </div>
+          <div class="col-md-4">
+            <div class="cg-input-group">
+              <label class="label">State</label>
+              <p class="deatil">{{detail?.state.name}}</p>
+
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="cg-input-group">
+              <label class="label">City</label>
+              <p class="deatil">{{detail.city}}</p>
+            </div>
+
+          </div>
+
+          <div class="col-md-4">
+            <div class="cg-input-group">
+              <label class="label">Zip Code</label>
+              <p class="deatil">{{detail.zip }}</p>
+            </div>
+
+          </div>
+          <div class="col-md-4">
+            <div class="cg-input-group">
+              <label class="label">Referral Rate</label>
+              <p class="deatil">{{detail?.seller.referralRate}}</p>
+            </div>
+
+          </div>
+
+        </div>
+        <div class="col-12 d-flex justify-content-end action-btns">
+          <button type="button" class="cg warning" routerLink="/sales-person/dashboard">Cancel</button>
+          <!-- <button
+              type="submit" class="cg primary lg ms-2" [disabled]="waiting.save"
+              [ngClass]="{ 'in-progress': waiting.save }">
+              Save
+              <span></span>
+              <span></span>
+              <span></span>
+            </button> -->
+        </div>
+      </div>
+    </div>
+    <ng-template #loader>
+      <div class="loader">
+        <img src="/assets/images/rolling-main.svg" alt="spinner" />
+      </div>
+    </ng-template>
+  </div>
+</div>

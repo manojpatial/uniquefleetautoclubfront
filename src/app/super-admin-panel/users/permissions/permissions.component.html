@@ -1,0 +1,150 @@
+<app-steps-template [step]="'permissions'"></app-steps-template>
+<div class="box">
+  <h1 *ngIf="dataStatus">{{ user_Name }} #{{ user_ID }}</h1>
+  <div class="row no-gutters">
+    <div class="col-md-12 mb-1 mt-n3">
+      <ng-container *ngIf="dataStatus">
+        <div class="modal-body">
+          <form (ngSubmit)="save(dataForm, f)" #f="ngForm">
+            <div class="row">
+              <div class="form-group has-search col-md-5 m-0 mb-3">
+                <div class="cg-input-group">
+                  <label></label>
+                  <div class="group">
+                    <div class="pre">
+                      <button class="cg secondary">
+                        <i class="fa fa-search"></i>
+                      </button>
+                    </div>
+                    <input
+                      type="text"
+                      class="cg"
+                      [(ngModel)]="searchString"
+                      [ngModelOptions]="{ standalone: true }"
+                      placeholder="Enter Permission Name"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-1"></div>
+              <div class="form-group has-search col-md-5 m-0 mb-3">
+                <div class="cg-input-group btn-mr">
+                  <label></label>
+                  <div class="group">
+                    <div class="pre">
+                      <button class="cg secondary">
+                        <i class="fa fa-search"></i>
+                      </button>
+                    </div>
+                    <input
+                      type="text"
+                      [(ngModel)]="searchSelectedString"
+                      class="cg"
+                      [ngModelOptions]="{ standalone: true }"
+                      placeholder="Enter Selected Permission "
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="permissions-container">
+              <div class="permissions-list-box">
+                <label class="mb-0 heading-permissions">Permissions</label>
+                <div class="row">
+                  <div
+                    class="col-md-6"
+                    *ngFor="
+                      let d of permissionsList | filter : searchString;
+                      let i = index
+                    "
+                  >
+                    <div
+                      class="permissions-items"
+                      (click)="selectPermission(d)"
+                    >
+                      {{ d.name }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="action-div">
+                <div class="arrow"><i class="fas fa-arrows-alt-h"></i></div>
+                <div style="margin-top: 10px">
+                  <button
+                    class="cg btn sm primary"
+                    [disabled]="this.permissionsList.length === 0"
+                    (click)="selectAll()"
+                  >
+                    Select All
+                  </button>
+                </div>
+                <div style="margin-top: 10px">
+                  <button
+                    class="cg btn sm primary"
+                    [disabled]="this.selectedPermissions.length === 0"
+                    (click)="removeAll()"
+                  >
+                    Remove All
+                  </button>
+                </div>
+              </div>
+              <div class="permissions-list-box">
+                <label class="mb-0 heading-permissions"
+                  >Selected Permissions</label
+                >
+                <div class="row">
+                  <div
+                    class="col-md-6"
+                    *ngFor="
+                      let d of selectedPermissions
+                        | filter : searchSelectedString;
+                      let i = index
+                    "
+                  >
+                    <div
+                      class="permissions-items"
+                      (click)="unselectPermission(d)"
+                    >
+                      {{ d.name }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-end">
+              <div class="button-group">
+                <button
+                  type="submit"
+                  class="cg secondary"
+                  [routerLink]="['/admin/users/personal-info']"
+                  [queryParams]="{ id: userId }"
+                >
+                  Back <span></span><span></span><span></span>
+                </button>
+              </div>
+
+              <div class="button-group btn-mr">
+                <button
+                  type="submit"
+                  class="cg primary post"
+                  (click)="assignPermissions()"
+                  [disabled]="loginLoading"
+                  [ngClass]="loginLoading ? 'in-progress' : ''"
+                >
+                  Save <span></span><span></span><span></span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </ng-container>
+      <div class="details-container" *ngIf="!dataStatus">
+        <img
+          src="assets/images/rolling-main.svg"
+          style="width: 70px; margin-top: 5%"
+        />
+      </div>
+    </div>
+  </div>
+</div>

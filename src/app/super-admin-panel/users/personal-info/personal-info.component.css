@@ -1,0 +1,22 @@
+.box {
+  border-radius: 0 0 5px 5px;
+  margin: -40px 0 5px 0;
+}
+.button-box {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+.btn-mr {
+  margin-left: 2px;
+}
+.details-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+label {
+  font-weight: 600 !important;
+  margin-bottom: 3px !important;
+}

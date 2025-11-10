@@ -1,0 +1,25 @@
+.permission-cont {
+    width: auto;
+  }
+  .btn-mr {
+    margin-right: 5px;
+  }
+  .box {
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .loader {
+      text-align: center;
+      img {
+        height: 100px;
+      }
+    }
+  }
+ 
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+  }

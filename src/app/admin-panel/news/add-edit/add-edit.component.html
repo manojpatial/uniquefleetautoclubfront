@@ -1,0 +1,55 @@
+<h1 class="title">News</h1>
+<app-breadcrums [data]="breadCrum"></app-breadcrums>
+<div *ngIf="dataStatus == 'done'; else loader">
+<form [formGroup]="dataForm" (ngSubmit)="save(f)" #f="ngForm">
+  <div class="row">
+    <div class="col-md-6">
+      <div class="cg-input-group">
+        <label>Title<span class="mendatory">*</span></label>
+        <input type="text" formControlName="title" class="cg mt-0" placeholder="Enter Title"
+          [ngClass]="{ 'form-submitted': f.submitted }" />
+      </div>
+      <div *ngIf="ui.checkErrors(g['title'], f)" class="errors">
+        <p *ngIf="g['title'].errors?.['required']">Title is required</p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="cg-input-group">
+        <label>Pinned</label>
+        </div>
+        <label class="switch">
+          <input type="checkbox" [(ngModel)]="pinned" (change)="toggle1()"
+            [ngModelOptions]="{ standalone: true }" />
+          <span class="slider round"></span>
+        </label>
+    </div>
+    
+    <div class="col-12 mt-2">
+      <div class="cg-input-group">
+        <label>Description<span class="mendatory">*</span></label>
+        <quill-editor formControlName="description" style="height: 385px; width: 100%; background: #fff"></quill-editor>
+      </div>
+      
+      <div *ngIf="ui.checkErrors(g['description'], f)" class="errors">
+        <p *ngIf="g['description'].errors?.['required']">Description is required</p>
+      </div>
+    </div>
+    <div class="col-12 d-flex justify-content-end">
+      <button type="button" (click)="cancel()" class="cg warning">
+        Cancel
+      </button>
+      <button type="submit" class="cg primary mx-1" [disabled]="saveLoading"
+      [ngClass]="{'in-progress': saveLoading}">
+      Save<span></span><span></span><span></span>
+    </button>
+    
+    </div>
+  </div>
+</form>
+</div>
+
+  <ng-template #loader>
+      <div class="loader">
+        <img src="/assets/images/rolling-main.svg" alt="spinner" />
+      </div>
+    </ng-template>

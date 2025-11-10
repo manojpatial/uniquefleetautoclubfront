@@ -1,0 +1,191 @@
+<h1 class="title">User Role</h1>
+<app-breadcrums [data]="breadCrum"></app-breadcrums>
+
+<div class="d-flex justify-content-between align-items-end">
+  <div class="cg-input-group">
+    <label>Name</label>
+    <div class="group">
+      <input type="text" class="cg post" [(ngModel)]="searchKeyword" (ngModelChange)="searchKeywordChange($event)"
+        placeholder="Name" />
+      <div class="post">
+        <button [disabled]="waiting.search" [ngClass]="waiting.search ? 'in-progress' : ''" type="button"
+          class="cg secondary" (click)="filters.page = 1; getRoleList()">
+          Search
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="cg primary" (click)="openModal(addForm, -1)">
+    Add New User Role
+  </button>
+</div>
+<div class="box">
+  <div class="table-responsive">
+    <table class="cg primary">
+      <thead class="sticky">
+        <tr>
+          <!-- <th>Sr.</th> -->
+          <th style="width: 45%">Name</th>
+          <th class="text-center" style="width: 10%">Actions</th>
+        </tr>
+      </thead>
+      <tbody *ngIf="dataStatus === 'fetching'" [appSkeletonTabelLoader]="loaderOptions"></tbody>
+      <tbody *ngIf="rolesList.length > 0 && dataStatus === 'done'">
+        <tr *ngFor="let d of rolesList; let i = index">
+          <!-- <td>{{i+1}}</td> -->
+          <td>
+            {{ d.name }}
+          </td>
+          <td class="d-flex justify-content-center align-items-center" style="gap: 4px">
+            <button class="cg sm primary" type="button" (click)="openModal(addForm, i)">
+              <i class="fa fa-edit"></i>
+            </button>
+            <button class="cg danger sm" type="button" (click)="confirmDelModal(confirmDel, d.id)">
+              <i class="fa fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+      <tbody *ngIf="dataStatus === 'done' && rolesList.length === 0">
+        <tr>
+          <td colspan="5">
+            <app-no-data-found></app-no-data-found>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<app-ipagination [pagination]="pagination" [activePage]="filters.page" (pageChangeEvent)="setPagination($event)"
+  *ngIf="dataStatus === 'done'"></app-ipagination>
+
+<ng-template #addForm>
+  <div class="modal-header">
+    <h4 class="modal-title pull-left">{{ modalTitle }}</h4>
+  </div>
+  <div class="modal-body">
+    <!-- ----------------------to modify-------------- -->
+    <form [formGroup]="dataForm" (ngSubmit)="save(dataForm, f)" #f="ngForm">
+      <div class="row">
+        <div class="form-group has-search col-md-5 m-0 mb-3">
+          <div class="cg-input-group">
+            <label>Name Of Role<span class="mendatory">*</span></label>
+            <div class="group">
+              <input formControlName="name" type="text" class="cg" placeholder="Enter Role" />
+            </div>
+          </div>
+          <div *ngIf="ui.checkErrors(g?.['name'], f)" class="errors">
+            <p *ngIf="g?.['name'].errors?.['required']">Name is required</p>
+          </div>
+        </div>
+
+        <div class="col-md-1"></div>
+        <div class="has-search col-md-5 m-0 mb-3 ml-3">
+          <div class="cg-input-group btn-mr">
+            <label>Search Permissions</label>
+            <div class="group">
+              <div class="pre">
+                <button class="cg secondary">
+                  <i class="fa fa-search"></i>
+                </button>
+              </div>
+              <input type="text" class="cg" [ngModelOptions]="{ standalone: true }" [(ngModel)]="searchString"
+                placeholder="Enter Permission " />
+            </div>
+          </div>
+        </div>
+
+        <!-- ------------buttons------------------ -->
+        <div class="d-flex justify-content-end">
+          <div class="button-group margin-btn-right">
+            <button type="button" class="cg secondary" (click)="cancelButton(f)">
+              Cancel
+            </button>
+          </div>
+
+          <div class="button-group btn-mr">
+            <button type="submit" class="cg primary post" [ngClass]="loading ? 'in-progress' : ''" [disabled]="loading">
+              Save <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+        <!-- <div class="col-md-4">
+                    <div class="d-flex justify-content-end">
+                        <button type="button" class="dark mr-2" (click)="cancelButton(f)">Cancel</button>
+                        <button type="submit" class="primary">
+                            <div [ngClass]="loginLoading?'in-progress':''">Save
+                                <span></span><span></span><span></span>
+                            </div>
+                        </button>
+                    </div>
+                </div> -->
+      </div>
+    </form>
+    <!-- <div class="create-content">
+            <input type="checkbox" class="create-another" [(ngModel)]="isChecked" [ngModelOptions]="{standalone: true}">
+            <div class="create-text">
+                <p>Create Another</p>
+            </div>
+        </div> -->
+
+    <div class="permissions-container">
+      <div class="permissions-list-box">
+        <label class="mb-0 heading-permissions">Click on permissions to add in role</label>
+        <div class="row">
+          <div class="col-md-6" *ngFor="
+              let d of permissionsList | filter : searchString;
+              let i = index
+            ">
+            <div class="permissions-items" (click)="addRemovePermission(d)">
+              {{ d.name }}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="action-div">
+        <div class="arrow"><i class="fas fa-arrows-alt-h"></i></div>
+        <div style="margin-top: 10px">
+          <button class="cg btn sm primary" [disabled]="this.permissionsList.length === 0" (click)="selectAll()">
+            Select All
+          </button>
+        </div>
+        <div style="margin-top: 10px">
+          <button class="cg btn sm primary" [disabled]="this.selectedPermissions.length === 0" (click)="removeAll()">
+            Remove All
+          </button>
+        </div>
+      </div>
+      <div class="permissions-list-box">
+        <label class="mb-0 heading-permissions">Selected Permissions</label>
+        <div class="row">
+          <div class="col-md-6" *ngFor="let d of selectedPermissions; let i = index">
+            <div class="permissions-items" (click)="addRemovePermission(d)">
+              {{ d.name }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #confirmDel>
+  <h2 class="primary text-center">Confirmation</h2>
+  <div class="modal-body text-center">
+    <p>Do you want to Delete?</p>
+    <button [disabled]="waiting.save" [ngClass]="{ 'in-progress': loading }" type="button" class="cg primary"
+      (click)="delete()">
+      Yes
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <button type="button" class="cg danger ms-2" (click)="modalRef.hide()">
+      No
+    </button>
+  </div>
+</ng-template>

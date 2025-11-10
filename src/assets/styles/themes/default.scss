@@ -1,0 +1,41 @@
+@use '../root.scss' as r;
+
+.back-office-panel {
+    $defaultStyleColors: (
+        'primary': #002475,
+        'secondary': #638ee8,
+        'success': #1bbf89,
+        'danger': #db524b,
+        'warning': #e6a000,
+        'info': #0485a2,
+
+        'bg-primary': #fff,
+        'bg-primary-contrast': #222,
+        'bg-secondary':  #dddddd,
+        'bg-secondary-contrast':  #000,
+        'bg-dashboard': #317478
+    );
+
+    @each $style, $color in $defaultStyleColors {
+        --ap-#{$style}: #{$color};
+        --ap-#{$style}-red: #{red($color)};
+        --ap-#{$style}-green: #{green($color)};
+        --ap-#{$style}-blue: #{blue($color)};
+    }
+
+    // Custom Colors
+    --ap-menu-icon: #002475;
+    --ap-bg-sidebar: #fff;
+}
+
+.website {
+    --ap-primary: #002475;
+    --ap-secondary: #638ee8;
+    --ap-dark: #222;
+    --ap-light: #fff;
+
+    --ap-success: #009234;
+    --ap-danger: #d51c28;
+    --ap-warning: #e6a000;
+    --ap-info: #0485a2;
+}

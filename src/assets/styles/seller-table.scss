@@ -1,0 +1,112 @@
+.table {
+  padding: -2px 1px;
+  width: 100%;
+  margin-top: 20px;
+  height: 577px;
+  border-radius: 10px;
+  border: 1px solid #e3e3e3;
+  background: #fbfbfb;
+  // box-shadow: 0px 1px 20px 0px rgba(0, 0, 0, 0.5);
+  overflow-y: auto;
+  overflow-x: auto;
+
+  table {
+    min-width: 950px;
+    width: 100%;
+    border-collapse: collapse;
+    overflow-y: auto;
+
+    thead {
+      tr {
+        display: grid;
+        // grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+        gap: 8px;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+
+        th {
+          padding: 11px 0;
+          border-radius: 10px;
+          background: linear-gradient(180deg, #002a60 0%, #025682 100%);
+          font-size: 16px;
+          font-weight: 600;
+          color: #d9ce78;
+          text-align: center;
+
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
+    }
+
+    tbody {
+      tr {
+        background: #fff;
+        padding: 10px 5px;
+        margin: 5px 0;
+        border-radius: 10px;
+        display: grid;
+        // grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+        gap: 8px;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+
+        td {
+          width: 100%;
+          text-align: center;
+          font-size: 16px;
+          font-weight: 400;
+          color: #00245a;
+        }
+
+        .btns {
+          display: flex;
+          justify-content: center;
+          gap: 3px;
+
+          button {
+            cursor: pointer;
+            padding: 7px 18px;
+            border-radius: 10px;
+            background: linear-gradient(180deg, #002a60 0%, #025682 100%);
+            border: 0;
+            color: #fff;
+            font-size: 14px;
+            color: #d9ce78;
+          }
+
+          .edit {
+            cursor: pointer;
+            width: 40px;
+            height: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            padding: 5px 0;
+            background: linear-gradient(180deg, #002a60 0%, #025682 100%);
+
+            svg {
+              margin-bottom: 3px;
+            }
+          }
+
+          .del {
+            padding: 5px 0;
+            cursor: pointer;
+            width: 40px;
+            height: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: linear-gradient(180deg, #002a60 0%, #025682 100%);
+
+            svg {
+              margin-bottom: 3px;
+            }
+          }
+        }
+      }
+    }
+  }
+}

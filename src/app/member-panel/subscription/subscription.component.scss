@@ -1,0 +1,224 @@
+$primary-color: #193f54;
+$secondary-color: #164b84;
+$font-color: #6a6a6a;
+$dark-gray: #484848;
+$light-bg: #eef8ff;
+$plan-title-color: #4c4c4c;
+
+* {
+  box-sizing: border-box;
+  margin: 0px;
+  padding: 0px;
+  font-family: "Karla";
+}
+
+.heading-wrapper {
+  padding: 1rem 5rem;
+
+  .login-link {
+    transition: all 0.4s;
+    cursor: pointer;
+
+    &:hover {
+      color: $primary-color;
+    }
+  }
+
+  .active-ligin {
+    padding: 10px 40px;
+    border-radius: 8px;
+    background-color: $primary-color;
+    color: white;
+
+    &:hover {
+      color: white;
+    }
+  }
+
+  @media (max-width: 576px) {
+    padding: 0.5rem 1rem;
+  }
+}
+
+.plan-title {
+  color: $plan-title-color;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 54px;
+  letter-spacing: -0.01em;
+  text-align: left;
+}
+
+.price-billing {
+  .price {
+    font-size: 50px;
+    line-height: 60px;
+    color: #000;
+    font-weight: 700;
+    display: inline;
+
+    .month {
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 25px;
+    }
+  }
+
+  .price-description {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24.8px;
+    letter-spacing: 0.02em;
+    text-align: left;
+    color: $plan-title-color;
+  }
+}
+
+.billing-info {
+  .billing {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 37.2px;
+    letter-spacing: 0.02em;
+    text-align: left;
+    color: $plan-title-color;
+  }
+
+  .billing-info-heading {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 31px;
+    letter-spacing: 0.02em;
+    text-align: left;
+    color: $plan-title-color;
+  }
+
+  .billing-info-date {
+    text-transform: uppercase;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 31px;
+    letter-spacing: 0.02em;
+    text-align: right;
+    color: $plan-title-color;
+  }
+}
+
+.justify-content-sm-start {
+  justify-content: flex-end !important;
+}
+
+@media (max-width: 576px) {
+  .justify-content-sm-start {
+    justify-content: flex-start !important;
+    margin-top: 1rem;
+  }
+}
+
+.station-heading {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 30px;
+  letter-spacing: -0.01em;
+  text-align: left;
+  color: $font-color;
+}
+
+.main-body {
+  width: 100%;
+  margin-top: 40px;
+
+  .back {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: $primary-color;
+    margin-bottom: 20px;
+    cursor: pointer;
+
+    svg {
+      width: 15px;
+      height: 15px;
+      fill: $primary-color;
+    }
+
+    font-size: 20px;
+  }
+
+  .station-wrapper {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+
+    @media (max-width: 850px) {
+      column-gap: 10px;
+    }
+
+    .station {
+      width: calc(33% - 15px);
+      height: 130px;
+      border-radius: 12px;
+      border: 1px solid #e8e8e8;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      box-shadow: 0px 12.6px 30.62px 0px #0c91e92c;
+      gap: 10px;
+
+      @media (max-width: 1150px) {
+        width: calc(50% - 10px);
+        height: 120px;
+      }
+
+      @media (max-width: 750px) {
+        width: calc(50% - 5px);
+      }
+
+      @media (max-width: 770px) {
+        width: 100%;
+      }
+
+      @media (max-width: 400px) {
+        height: 90px;
+        padding: 10px;
+        gap: 5px;
+      }
+
+      .img-wrapper {
+        height: 100%;
+      }
+
+      img {
+        height: 100%;
+        border-radius: 4px;
+      }
+
+      .title {
+        color: $dark-gray;
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .address,
+      .phone {
+        color: $font-color;
+
+        @media (max-width: 400px) {
+          font-size: 14px;
+        }
+      }
+    }
+  }
+
+  .lodder {
+    width: 100%;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+.loader {
+  height: 70vh;
+}

@@ -1,0 +1,56 @@
+<h1 class="title">Email</h1>
+<app-breadcrums [data]="breadCrum"></app-breadcrums>
+
+<form [formGroup]="dataForm" (ngSubmit)="send()" #f="ngForm">
+    <div class="box">
+        <div class="row">
+
+            <div class="col-md-4 mb-2 cg-input-group">
+                <label>Users <span class="mendatory">*</span></label>
+                <ng-select class="cg" formControlName="ids" [multiple]="true" placeholder="Select Users" #studentID>
+                    <ng-option [value]="'all'">All Users</ng-option>
+                    <ng-option [value]="'members'">All Regular Members</ng-option>
+                    <ng-option [value]="'salepersons'">All Salespersons</ng-option>
+                    <ng-option [value]="'admins'">All Admins</ng-option>
+                    <ng-option *ngFor="let u of usersList" [value]="u.id">{{ u.firstName + (u.lastName ? ' ' +
+                        u.lastName : '') }}</ng-option>
+                </ng-select>
+                <div *ngIf="ui.checkErrors(g.ids, f)" class="errors">
+                    <p *ngIf="g.ids.errors?.required">User is Required</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 cg-input-group">
+                <label>Subject <span class="mendatory">*</span></label>
+                <input type="text" formControlName="subject" class="cg" placeholder="Enter Subject" />
+                <div *ngIf="ui.checkErrors(g.subject, f)" class="errors">
+                    <p *ngIf="g.subject.errors?.required">Subject is Required</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 align-self-end" *ngIf="api.checkPermissions(['send-email'])">
+                <div class="d-flex justify-content-end">
+                    <div class="d-flex justify-content-center">
+                        <button type="submit" class="cg primary ms-2" [disabled]="this.waiting.save"
+                            [ngClass]="{ 'in-progress': waiting.save }">
+                            Send Email
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 mb-2 mt-2">
+                <label class="mt-2">Email Content <span class="mendatory">*</span></label>
+                <div class="editor">
+                    <quill-editor formControlName="emailContent">
+                    </quill-editor>
+                    <div *ngIf="ui.checkErrors(g.emailContent, f)" class="errors">
+                        <p *ngIf="g.emailContent.errors?.required">Email Content is Required</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

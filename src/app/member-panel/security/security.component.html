@@ -1,0 +1,124 @@
+<div class="container-fluid main-body" style="margin-top: 6rem">
+  <div class="heading-wrapper" *ngIf="!isLoading">
+    <div class="row">
+      <div class="col">
+        <div class="d-flex justify-content-between align-items-center flex-wrap mt-3">
+          <h1 class="main-heading">Security</h1>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-5">
+      <div class="col-md-12 main-box">
+        <form (ngSubmit)="submitForm(f)" #f="ngForm" [formGroup]="dataForm">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="input-group" [class.input-err]="ui.checkErrors(g['firstName'], f)">
+                <div class="main-input" style="display: flex; flex-direction: column; gap: 10px">
+                  <label>First Name<span class="mendatory">*</span></label>
+                  <input type="text" placeholder="Enter first name" formControlName="firstName" />
+                </div>
+                <div *ngIf="ui.checkErrors(g['firstName'], f)" class="errors">
+                  <p *ngIf="g['firstName'].errors?.['required']">First Name is required</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="input-group" [class.input-err]="ui.checkErrors(g['lastName'], f)">
+                <div class="main-input" style="display: flex; flex-direction: column; gap: 10px">
+                  <label>Last Name<span class="mendatory">*</span></label>
+                  <input type="text" placeholder="Enter last name" formControlName="lastName"  />
+                </div>
+                <div *ngIf="ui.checkErrors(g['lastName'], f)" class="errors">
+                  <p *ngIf="g['lastName'].errors?.['required']">Last Name is required</p>
+                </div>
+              </div>
+            </div> 
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="input-group" [class.input-err]="ui.checkErrors(g['email'], f)">
+                <div class="main-input" style="display: flex; flex-direction: column; gap: 10px">
+                  <label>Email<span class="mendatory">*</span></label>
+                  <input type="text" placeholder="Enter email address" formControlName="email" readonly/>
+                </div>
+                <!-- <div *ngIf="ui.checkErrors(g['email'], f)" class="errors">
+                  <p *ngIf="g['email'].errors?.['required']">Email is required</p>
+                  <p *ngIf="g['email'].errors?.['email']">Email is incorrect</p>
+                </div> -->
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="input-group" [class.input-err]="ui.checkErrors(g['phone'], f)">
+                <div class="main-input" style="display: flex; flex-direction: column; gap: 10px">
+                  <label>Phone Number<span class="mendatory">*</span></label>
+                  <input type="number" placeholder="Enter phone number" formControlName="phone" />
+                </div>
+                <div *ngIf="ui.checkErrors(g['phone'], f)" class="errors">
+                  <p *ngIf="g['phone'].errors?.['required']">Phone Number is required</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="input-group" [class.input-err]="ui.checkErrors(g['stateId'], f)">
+                <div class="main-input" style="display: flex; flex-direction: column; gap: 10px">
+                <label style="text-align: left;">State<span class="mendatory">*</span></label>
+                <select formControlName="stateId" class="cg mt-0">
+                  <option value="null">Select state</option>
+                  <option *ngFor="let state of stateList" [value]="state.id">{{ state.name }}</option>
+                </select>
+                <div *ngIf="ui.checkErrors(g['stateId'], f)" class="errors">
+                  <p *ngIf="g['stateId'].errors?.['required']">
+                    State is required
+                  </p>
+                </div>
+              </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="input-group" [class.input-err]="ui.checkErrors(g['city'], f)">
+                <div class="main-input" style="display: flex; flex-direction: column; gap: 10px">
+                  <label>City<span class="mendatory">*</span></label>
+                  <input type="text" placeholder="Enter City" formControlName="city" />
+                </div>
+                <div *ngIf="ui.checkErrors(g['city'], f)" class="errors">
+                  <p *ngIf="g['city'].errors?.['required']">City is required</p>
+                </div>
+              </div>
+            </div>
+          </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="input-group" [class.input-err]="ui.checkErrors(g['zip'], f)">
+                  <div class="main-input" style="display: flex; flex-direction: column; gap: 10px">
+                    <label>Zip Code<span class="mendatory">*</span></label>
+                    <input type="text" placeholder="Enter zip code" formControlName="zip" />
+                  </div>
+                  <div *ngIf="ui.checkErrors(g['zip'], f)" class="errors">
+                    <p *ngIf="g['zip'].errors?.['required']">Zip Code is required</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <div class="row mt-3">
+            <div class="col-md-12 d-flex justify-content-end align-items-center">
+              <button type="button" class="main-btn main-btn-cancel" routerLink="/admin/members">Cancel</button>
+              <button type="submit" class="main-btn main-btn-save" [disabled]="waiting.save"
+                [ngClass]="{ 'in-progress': waiting.save }">
+                Save
+                <span></span>
+                <span></span>
+                <span></span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="loader" *ngIf="isLoading">
+  <app-component-loader></app-component-loader>
+</div>

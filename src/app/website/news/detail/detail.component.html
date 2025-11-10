@@ -1,0 +1,15 @@
+<div class="registration-container">
+  <div class="registration-box">
+    <h1 class="heading">{{ pageName }}</h1>
+    <div *ngIf="!loadingStatus; else loader">
+      <h2
+        class="successfully-registered mt-4"
+        style="text-transform: none"
+        [innerHTML]="transformHtml(content)"
+      ></h2>
+    </div>
+  </div>
+</div>
+<ng-template #loader>
+  <app-component-loader height="50vh"></app-component-loader>
+</ng-template>

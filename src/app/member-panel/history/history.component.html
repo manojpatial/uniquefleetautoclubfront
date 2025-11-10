@@ -1,0 +1,294 @@
+<div class="container-fluid main-body" style="margin-top: 6rem">
+  <div class="heading-wrapper">
+    <div class="row">
+      <div class="col">
+        <div class="d-flex justify-content-between align-items-center flex-wrap mt-3">
+          <h1 class="main-heading">History</h1>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mt-5" *ngIf="!isLoading">
+      <div class="col-md-6 vehicle-wrapper">
+        <div class="vehicle-list">
+          <div class="vehicle-item" *ngFor="let vehicle of carList" (click)="onCarSelect(vehicle.id, vehicle.status)"
+            [ngClass]="{ selected: carId === vehicle.id }" style="cursor: pointer">
+            <!-- <img src="assets/images/truck-icon.svg" alt="Vehicle Image" class="vehicle-image"> -->
+            <i class="fa-solid fa-car car-icon"></i>
+            <div class="detail">
+              <span>{{ vehicle.make }}</span>- <span>{{ vehicle.model }}</span>- <span>{{ vehicle.vin }}</span>-
+              <span>{{ vehicle.year }}</span>
+            </div>
+
+            <span class="vehicle-status" [ngClass]="{
+                'status-green': vehicle.status === 'Active',
+                'status-yellow': vehicle.status !== 'Active'
+              }"></span>
+          </div>
+          <!--<button class="main-btn main-btn-primary add-car-btn" (click)="openModal(addForm, -1, -1)">Add Car</button>-->
+          <!-- <button class="add-car-btn" (click)="openModal(addForm, -1, -1)">
+            <i class="fa fa-plus"></i>
+          </button> -->
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="billing-info" *ngIf="!isLoading && stations?.length != 0">
+          <h2>Billing Information</h2>
+          <p>
+            Purchased Date:
+            {{ subscriptionsDate.startDate | date : "dd/MM/yyyy" }}
+          </p>
+          <p>End Date: {{ subscriptionsDate.endDate | date : "dd/MM/yyyy" }}</p>
+          <!-- <button *ngIf="selectedCar.totaled_status == 0" class="main-btn main-btn-primary"
+            (click)="openTotaledCarModal(totaledCarModal, carId,subscriptionsId)">Click here, if you totaled your
+            car</button> -->
+          <p *ngIf="selectedCar.totaled_status == 1" class="totaled">
+            This Car has been decleared as totaled!
+          </p>
+        </div>
+        <div class="billing-info" *ngIf="!isLoading && stations?.length == 0">
+          <h2>Billing Information</h2>
+          <p>No billing information is available</p>
+        </div>
+
+        <!-- Service Stations LIst -->
+        <div class="station-wrapper" *ngIf="!subscriptionLoading && stations?.length !== 0">
+          <div class="station" *ngFor="let d of stations">
+            <div class="img-wrapper">
+              <!-- <img src="assets/images/1.1.png" alt=""> -->
+              <img class="thumbnail-image" [defaultImage]="spinnerSVG" [lazyLoad]="ds.downloadLogo(d.id)" />
+            </div>
+            <div class="station-detail">
+              <div class="title">{{ d.title }}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="station-wrapper no-plan" *ngIf="!subscriptionLoading && stations?.length == 0 && carId > 0">
+          <p>You have not subscribed any plan yet for this car!!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="lodder" *ngIf="isLoading">
+    <app-component-loader></app-component-loader>
+  </div>
+</div>
+
+<!--<ng-template #addForm>
+  <div class="modal-body">
+    <h2 class="modal-title pull-left">{{ modalTitle }}</h2>
+    <form [formGroup]="dataForm" (ngSubmit)="submitForm(f)" #f="ngForm">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="cg-input-group">
+            <label>Make<span class="mendatory">*</span></label>
+            <input type="text" formControlName="make" class="cg mt-0" placeholder="Enter Make"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+            <div *ngIf="ui.checkErrors(g['make'], f)" class="errors">
+              <p *ngIf="g['make'].errors?.['required']">Make is required</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="cg-input-group">
+            <label>Model<span class="mendatory">*</span></label>
+            <input type="text" formControlName="model" class="cg mt-0" placeholder="Enter Model"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+            <div *ngIf="ui.checkErrors(g['model'], f)" class="errors">
+              <p *ngIf="g['model'].errors?.['required']">Model is required</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-md-6">
+          <div class="cg-input-group">
+            <label>Year<span class="mendatory">*</span></label>
+            <input type="number" formControlName="year" class="cg mt-0" placeholder="Enter Year"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+            <div *ngIf="ui.checkErrors(g['year'], f)" class="errors">
+              <p *ngIf="g['year'].errors?.['required']">Year is required</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="cg-input-group">
+            <label>VIN Number<span class="mendatory">*</span></label>
+            <input type="text" formControlName="vin" class="cg mt-0" placeholder="Enter VIN Number"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+            <div *ngIf="ui.checkErrors(g['vin'], f)" class="errors">
+              <p *ngIf="g['vin'].errors?.['required']">VIN Number is required</p>
+              <p *ngIf="g['vin'].errors?.['pattern']">VIN Number must be 16 digits exactly</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-md-6">
+          <div class="cg-input-group">
+            <label style="text-align: left;">Subscription<span class="mendatory">*</span></label>
+            <select formControlName="planId" class="cg mt-0">
+              <option value="">Select Subscription</option>
+              <option *ngFor="let p of plansList" [value]="p.id">{{ p.title }}</option>
+            </select>
+           
+          </div>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-md-12 d-flex justify-content-end align-items-center">
+          <button type="button" class="main-btn main-btn-cancel" (click)="cancel()">Cancel</button>
+          <button type="submit" class="main-btn primary ms-2" [disabled]="waiting.save"
+            [ngClass]="{ 'in-progress': waiting.save }">
+            Next
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</ng-template>
+-->
+<!-- <ng-template #addForm>
+  <div class="modal-container">
+    <div class="modal-header">
+      <div class="tab" [ngClass]="{'active': currentStep === 'carDetails'}" (click)="setStep('carDetails')">
+        <span class="tab-number">1</span>Car Details
+      </div>
+      <div class="tab" [ngClass]="{'active': currentStep === 'subscription'}" (click)="setStep('subscription')">
+        <span class="tab-number">2</span>Subscriptions
+      </div>
+    </div>
+    <div class="modal-body">
+      <div *ngIf="currentStep === 'carDetails'">
+        <h2>Car Details</h2>
+        <form [formGroup]="dataForm" (ngSubmit)="submitForm(f)" #f="ngForm">
+          <div class="row">
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="make">Make<span class="mendatory">*</span></label>
+                <input type="text" [(ngModel)]="carDetails.make" name="make" formControlName="make"
+                  placeholder="Enter Make">
+
+                <div *ngIf="ui.checkErrors(g['make'], f)" class="errors">
+                  <p *ngIf="g['make'].errors?.['required']">Make is required</p>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="model">Model<span class="mendatory">*</span></label>
+                <input type="text" formControlName="model" placeholder="Enter Model">
+
+                <div *ngIf="ui.checkErrors(g['model'], f)" class="errors">
+                  <p *ngIf="g['model'].errors?.['required']">Model is required</p>
+                </div>
+
+              </div>
+            </div>
+
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="year">Year<span class="mendatory">*</span></label>
+                <input type="number" formControlName="year" placeholder="Year">
+
+                <div *ngIf="ui.checkErrors(g['year'], f)" class="errors">
+                  <p *ngIf="g['year'].errors?.['required']">Year is required</p>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="vin">VIN<span class="mendatory">*</span></label>
+                <input type="text" formControlName="vin" placeholder="Enter VIN">
+
+                <div *ngIf="ui.checkErrors(g['vin'], f)" class="errors">
+                  <p *ngIf="g['vin'].errors?.['required']">VIN Number is required</p>
+                  <p *ngIf="g['vin'].errors?.['pattern']">VIN Number must be 16 digits exactly</p>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="button-group-bottom">
+            <button type="button" (click)="cancel()">Cancel</button>
+            <button type="submit">Save & Next
+              <i class="fa fa-arrow-right"></i>
+            </button>
+          </div>
+
+        </form>
+      </div>
+      <div *ngIf="currentStep === 'subscription'">
+        <h2 class="sub">Subscriptions</h2>
+
+        <div class="subscription-cards-container">
+          <div class="subscription-card" *ngFor="let subscription of plansList"
+            [ngClass]="{'selected': selectedSubscription === subscription}" (click)="selectSubscription(subscription)">
+            <div class="title-container">
+              <h4>{{ subscription.title }}</h4>
+            </div>
+            <p class="amount"> ${{ subscription.price }}</p>
+            <div class="amount-container">
+              <p class="amount">
+                <span class="dollar-sign">$</span>{{ subscription.mainAmount }}<span class="decimal">.{{
+                  subscription.decimalAmount }}</span>
+              </p>
+            </div>
+            <p class="year-label">Yearly</p>
+            <div class="subscribe-btn">
+              <button type="button" (click)="subscribePlan(subscription.id)">SUBSCRIBE</button>
+            </div>
+
+            <p class="description">{{ subscription.title }}</p>
+            <p>Start Date: {{ subscription.created_at | df }}</p>
+            <p>End Date: {{ subscription.endDate }}</p>
+
+          </div>
+        </div>
+
+        <div class="button-group-bottom">
+          <button type="button" (click)="cancel()">I'll subscribe later</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</ng-template> -->
+<!-- <ng-template #totaledCarModal>
+  <div class="modal-container">
+    <div class="modal-header" *ngIf="!resposneLoaded">
+      <h2 class="modal-title pull-left">{{ modalTitle }}</h2>
+    </div>
+    <div class="modal-body">
+      <ng-container *ngIf="resposneLoaded">
+        <p class="code-text">Your car has been marked asa totaled.</p>
+        <p class="code-text">Now you can use following code to get discount in your subscription of a new car!</p>
+        <p class="code"> <strong>{{ code.code }}</strong></p>
+      </ng-container>
+      <p class="totaled-text" *ngIf="!resposneLoaded">If you've totaled your car, you can get a discount of
+        {{dicoutPercentage}}% with your new car subscription.</p>
+    </div>
+    <div class="button-group-bottom" *ngIf="!resposneLoaded">
+      <button type="button" (click)="cancelTotaledCar()">No, Thank you!</button>
+      <button type="button" (click)="handleTotaledCar(carId ,subscriptionsId)" [disabled]="waiting.save"
+        [ngClass]="waiting.save ? 'in-progress' : ''">
+        Yes, I've totaled my car <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div *ngIf="resposneLoaded" class="mid-btn">
+      <button type="button" (click)="cancelTotaledCar()">OK</button>
+    </div>
+  </div>
+</ng-template> -->

@@ -1,0 +1,38 @@
+/*.star-rating {
+  font-size: 16px;
+  color: #ffd700;
+  display: inline-block;
+}
+
+.filled-star {
+  color: #ffd700;
+  margin-right: 4px;
+}
+
+.far.fa-star {
+  color: #ccc;
+}
+*/
+.star-rating {
+  display: flex;
+  flex-direction: row;
+}
+
+.filled-star,
+.half-filled-star,
+.empty-star {
+  font-size: 24px;
+  color: gold;
+}
+
+.half-filled-star {
+  position: relative;
+}
+
+.empty-star {
+  color: lightgray;
+}
+
+.clickable {
+  cursor: pointer;
+}

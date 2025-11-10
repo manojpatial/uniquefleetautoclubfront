@@ -1,0 +1,67 @@
+<div class="body-wapper">
+  <div class="container-fluid">
+    <div class="main-box">
+      <p class="heading">Login</p>
+
+      <div class="notice">
+        <p class="info">Enter you email and password and access your account</p>
+        <p class="signup-link">
+          Don't have an account? <a routerLink="/signup">click here</a> to
+          register
+        </p>
+      </div>
+      <form (ngSubmit)="login()" #f="ngForm" [formGroup]="loginForm">
+        <div
+          class="input-group"
+          [class.input-err]="ui.checkErrors(g['email'], f)"
+        >
+          <div class="main-input">
+            <label>Email</label>
+            <input
+              type="text"
+              placeholder="Enter email address"
+              formControlName="email"
+            />
+          </div>
+          <div *ngIf="ui.checkErrors(g['email'], f)" class="errors">
+            <p *ngIf="g['email'].errors?.['required']">Email is required</p>
+            <p *ngIf="g['email'].errors?.['email']">Email is incorrect</p>
+          </div>
+        </div>
+        <div
+          class="input-group"
+          [class.input-err]="ui.checkErrors(g['password'], f)"
+        >
+          <div class="main-input">
+            <label>Password</label>
+            <input
+              type="password"
+              placeholder="Enter password"
+              formControlName="password"
+            />
+          </div>
+          <div *ngIf="ui.checkErrors(g['password'], f)" class="errors">
+            <p *ngIf="g['password'].errors?.['required']">
+              Password is required
+            </p>
+          </div>
+        </div>
+        <div class="main-btn">
+          <button
+            type="submit"
+            class="cg primary"
+            [class.in-progress]="inprogress"
+          >
+            LOGIN
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+        <div class="forget">
+          <p routerLink="/forgot-password">Forgot password?</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

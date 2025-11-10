@@ -1,0 +1,268 @@
+.cursor {
+  cursor: pointer;
+}
+
+.cursor:hover {
+  color: #317478;
+  font-weight: 600 !important;
+}
+
+/* dashboard-section */
+section.dashboard-section {
+  /*background-color: #317478;*/
+  background-color: var(--ap-primary);
+  border-radius: 10px;
+}
+
+.dashboard-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10px 25px 0 30px;
+  align-items: center;
+}
+
+.dash-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fff;
+}
+
+.dash-text .text-name {
+  padding-top: 45px;
+  padding-bottom: 45px;
+  margin: 0;
+  font-size: 18px;
+}
+
+span.dash-name {
+  font-weight: 500;
+  font-size: 20px;
+}
+
+.dash-text .text-date {
+  padding-bottom: 55px;
+  margin: 0;
+}
+
+span.dash-date {
+  font-weight: 600;
+  margin: 0 0 0 10px;
+}
+
+.dash-img-wrapper img {
+  width: 80%;
+}
+
+.dash-img-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.detail {
+  margin-top: 10px;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.detail .info-box {
+  width: 280px;
+  height: 100%;
+  background-color: white;
+  border-radius: 8px;
+  position: relative;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 2px 0px;
+  overflow: hidden;
+  display: flex;
+  padding: 0px 20px;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.detail .info-box .side-line {
+  width: 5px;
+  height: 100%;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+}
+
+.detail .info-box .mid-line {
+  height: 40px;
+  width: 1px;
+  background-color: rgb(193, 193, 193);
+}
+
+.detail .info-box .text1 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0px;
+}
+
+.detail .info-box .switch-btn {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 25px;
+}
+
+/* Hide default HTML checkbox */
+.detail .info-box .switch-btn input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* The slider */
+.detail .info-box .slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+.detail .info-box .slider:before {
+  position: absolute;
+  content: "";
+  height: 17px;
+  width: 17px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+.detail .info-box input:checked+.slider {
+  background-color: #38b17e;
+}
+
+.detail .info-boxinput:focus+.slider {
+  box-shadow: 0 0 1px #2196f3;
+}
+
+.detail .info-box input:checked+.slider:before {
+  /* -webkit-transform: translateX(6px);
+  -ms-transform: translateX(6px);
+  transform: translateX(6px); */
+  border: 1px solid black;
+  transform: translateX(22px);
+}
+
+/* Rounded sliders */
+.detail .info-box .slider .round {
+  border-radius: 34px;
+}
+
+.detail .info-box .slider .round:before {
+  border-radius: 50%;
+}
+
+.detail .info-box .text1 p {
+  margin: 0px;
+}
+
+.detail .info-box .text1 h2 {
+  font-size: 28px;
+}
+
+.detail .info-box i {
+  font-size: 28px;
+}
+
+.bg-green {
+  background-color: #38b17e;
+}
+
+.bg-yellow {
+  background-color: #f2c840;
+}
+
+.bg-purple {
+  background-color: #7209b7;
+}
+
+.bg-blue {
+  background-color: #6168ca;
+}
+
+.bg-red {
+  background-color: red;
+}
+
+.bg-light-temato {
+  background-color: #e29d97;
+}
+
+.cl-green {
+  color: #38b17e;
+}
+
+.cl-yellow {
+  color: #f2c840;
+}
+
+.cl-purple {
+  color: #7209b7;
+}
+
+.cl-light-temato {
+  color: #e29d97;
+}
+
+.dashboard-main-container img {
+  width: 100px;
+  height: auto;
+}
+
+.referral-container {
+  background-color: white;
+  border-radius: 10px;
+  height: 240px;
+  width: 100%;
+  padding: 20px 20px;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+.margin{
+  margin-top: 10px;
+}
+
+.input-container {
+  display: flex;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px 0 0 4px;
+  font-size: 16px;
+}
+
+.copy-button {
+  padding: 10px 25px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 0 4px 4px 0;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.copy-button:hover {
+  background-color: #45a049;
+}

@@ -1,0 +1,14 @@
+.star-rating {
+  font-size: 16px;
+  color: #ffd700;
+  display: inline-block;
+}
+
+.filled-star {
+  color: #ffd700;
+  margin-right: 4px;
+}
+
+.far.fa-star {
+  color: #ccc;
+}

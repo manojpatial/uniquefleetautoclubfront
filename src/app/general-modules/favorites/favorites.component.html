@@ -1,0 +1,167 @@
+<div class="border-box">
+  <div class="d-flex justify-content-between">
+    <h1 class="box-title">Wishlist</h1>
+    <button class="wizard" [routerLink]="['/shopping-wizard']">Shopping Wizard</button>
+  </div>
+  
+  <!-- <div class="fav-container">
+    <div class="wrapper">
+      <div class="box">
+        <img class="left" src="/assets/images/slider-left.svg" alt="" />
+        <img class="right" src="/assets/images/slider-right.svg" alt="" />
+        <h2>Soccer</h2>
+        <div class="img">
+          <img src="/assets/images/jersey-1.png" alt="" />
+        </div>
+        <div class="text">
+          <p>Borussia Dortmund</p>
+          <p>Home 2023/24</p>
+        </div>
+        <button>From $XX.XX</button>
+      </div>
+      <div class="box">
+        <img class="left" src="/assets/images/slider-left.svg" alt="" />
+        <img class="right" src="/assets/images/slider-right.svg" alt="" />
+        <h2>Basketball</h2>
+        <div class="img">
+          <img src="/assets/images/jersey-2.png" alt="" />
+        </div>
+        <div class="text">
+          <p>Borussia Dortmund</p>
+          <p>Home 2023/24</p>
+        </div>
+        <button>From $XX.XX</button>
+      </div>
+      <div class="box">
+        <img class="left" src="/assets/images/slider-left.svg" alt="" />
+        <img class="right" src="/assets/images/slider-right.svg" alt="" />
+        <h2>American Football</h2>
+        <div class="img">
+          <img src="/assets/images/jersey-3.png" alt="" />
+        </div>
+        <div class="text">
+          <p>Borussia Dortmund</p>
+          <p>Home 2023/24</p>
+        </div>
+        <button>From $XX.XX</button>
+      </div>
+      <div class="box">
+        <img class="left" src="/assets/images/slider-left.svg" alt="" />
+        <img class="right" src="/assets/images/slider-right.svg" alt="" />
+        <h2>Baseball</h2>
+        <div class="img">
+          <img src="/assets/images/jersey-4.png" alt="" />
+        </div>
+        <div class="text">
+          <p>Borussia Dortmund</p>
+          <p>Home 2023/24</p>
+        </div>
+        <button>From $XX.XX</button>
+      </div>
+      <div class="box">
+        <img class="left" src="/assets/images/slider-left.svg" alt="" />
+        <img class="right" src="/assets/images/slider-right.svg" alt="" />
+        <h2>Ice Hockey</h2>
+        <div class="img">
+          <img src="/assets/images/jersey-5.png" alt="" />
+        </div>
+        <div class="text">
+          <p>Borussia Dortmund</p>
+          <p>Home 2023/24</p>
+        </div>
+        <button>From $XX.XX</button>
+      </div>
+    </div>
+  </div> -->
+
+  <div class="product-container" *ngIf="dataStatus == 'done'">
+    <div class="product-wrapper">
+      <ng-container *ngFor="let prod of productData">
+        <div
+          class="product-box"
+          [routerLink]="['/products']"
+          [queryParams]="{ jkBaseProductId: prod.jersey_kit_base_products?.id }"
+          *ngIf="prod.categoryId == 1"
+        >
+          <div class="heart">
+            <img
+              (click)="shoppingWizard($event,prod)"
+              src="/assets/images/red-heart-icon.svg"
+              alt=""
+            />
+          </div>
+          <!-- <div class="wizard">
+            <i class="fa-solid fa-bag-shopping fa-lg" style="color: #5c5f66;"
+            (click)="shoppingWizard($event)"
+            ></i>
+          </div> -->
+          <div class="product-img">
+            <!--<img src="/assets/images/jersey-1.png" alt="" />-->
+            <img
+              [defaultImage]="spinnerSVG"
+              [lazyLoad]="
+                this.ds.itemImageUrl(prod.jersey_kit_base_products?.id)
+              "
+              alt="Image Not Found"
+              alt="Image Not Found"
+            />
+          </div>
+          <div class="product-detail">
+            <p>
+              {{ prod.jersey_kit_base_products?.jk_squad?.nameEn }}
+              {{ prod.jersey_kit_base_products?.jk_style?.titleEn }}
+            </p>
+            <p>
+              {{ prod.jersey_kit_base_products?.jk_term?.nameEn }}
+              {{ prod.jersey_kit_base_products?.jk_brand?.title }}
+              {{ prod.jersey_kit_base_products?.jk_product_type?.nameEn }}
+            </p>
+            <!-- <button>From $XX.XX</button> -->
+          </div>
+        </div>
+
+        <div class="product-box" *ngIf="prod.categoryId == 2">
+          <div class="heart">
+            <img
+              (click)="shoppingWizard($event,prod)"
+              src="/assets/images/red-heart-icon.svg"
+              alt=""
+            />
+          </div>
+          <!-- <div class="wizard">
+            <i class="fa-solid fa-bag-shopping fa-lg" style="color: #5c5f66;"
+            (click)="shoppingWizard($event)"
+            ></i>
+          </div> -->
+          <div class="product-img">
+            <!--<img src="/assets/images/jersey-1.png" alt="" />-->
+            <img
+              [defaultImage]="spinnerSVG"
+              [lazyLoad]="this.ds.ballImageUrl(prod.ball_base_products?.id)"
+              alt="Image Not Found"
+              alt="Image Not Found"
+            />
+          </div>
+          <div class="product-detail">
+            <p>
+              {{ prod.ball_base_products?.ball_squad?.nameEn }}
+              {{ prod.ball_base_products?.ball_style?.titleEn }}
+            </p>
+            <p>
+              {{ prod.ball_base_products?.ball_term?.title }}
+              {{ prod.ball_base_products?.ball_brand?.title }}
+              {{ prod.ball_base_products?.ball_product_type?.nameEn }}
+            </p>
+            <!-- <button>From $XX.XX</button> -->
+          </div>
+        </div>
+      </ng-container>
+    </div>
+    <div *ngIf="dataStatus == 'done' && productData.length==0">
+      <app-no-data-found></app-no-data-found>
+    </div>
+  </div>
+  <div *ngIf="dataStatus != 'done'">
+    <app-buyer-loader height="50vh"></app-buyer-loader>
+  </div>
+</div>

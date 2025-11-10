@@ -1,0 +1,89 @@
+<div class="detail">
+  <div class="header">
+    <h1 class="title">Settings</h1>
+  </div>
+</div>
+<app-breadcrums [data]="breadCrum"></app-breadcrums>
+<div class="main-container">
+  <div class="box">
+    <div>
+      <form [formGroup]="dataForm" (ngSubmit)="save(f)" #f="ngForm">
+
+        <div class="affiliate-container">
+          <h2 class="container-title">Affiliate</h2>
+          <div class="affiliate-wrapper affiliate">
+
+            <div class="cg-input-group">
+              <label>Min. Withdrawal Time Limit<span class="mendatory">*</span></label>
+              <input type="text" formControlName="minWithdrawalLimit" class="cg mt-0"
+                placeholder="Enter Min. withdrawal time limit" [ngClass]="{ 'form-submitted': f.submitted }" />
+            </div>
+            <div *ngIf="ui.checkErrors(g['minWithdrawalLimit'], f)" class="errors">
+              <p *ngIf="g['minWithdrawalLimit'].errors?.['required']">
+                Min. Withdrawal Time Limit is required
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="affiliate-container">
+          <h2 class="container-title">Totaled Car Settings</h2>
+          <div class="affiliate-wrapper car">
+
+            <div class="cg-input-group">
+              <label>Total Car Discount%<span class="mendatory">*</span></label>
+              <input type="text" formControlName="totalCarDiscountPercentage" class="cg mt-0"
+                placeholder="Enter total car discount" [ngClass]="{ 'form-submitted': f.submitted }" />
+              <div *ngIf="ui.checkErrors(g['totalCarDiscountPercentage'], f)" class="errors">
+                <p *ngIf="g['totalCarDiscountPercentage'].errors?.['required']">
+                  Total Car Discount is required
+                </p>
+                <p *ngIf="g['totalCarDiscountPercentage'].errors?.['pattern']">
+                  Total Car Discount must be a valid percentage
+                </p>
+              </div>
+            </div>
+
+
+            <div class="cg-input-group">
+              <label>Total Car Discount Age (months)<span class="mendatory">*</span></label>
+              <input type="number" formControlName="totalCarDiscountAge" class="cg mt-0"
+                placeholder="Enter total car discount age" [ngClass]="{ 'form-submitted': f.submitted }" />
+              <div *ngIf="ui.checkErrors(g['totalCarDiscountAge'], f)" class="errors">
+                <p *ngIf="g['totalCarDiscountAge'].errors?.['required']">
+                  Total Car Discount Age is required
+                </p>
+                <p *ngIf="g['totalCarDiscountAge'].errors?.['min']">
+                  Total Car Discount Age must be at least 1
+                </p>
+                <p *ngIf="g['totalCarDiscountAge'].errors?.['max']">
+                  Total Car Discount Age cannot exceed 12
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12 d-flex justify-content-end align-items-end pr-5 pb-2">
+            <div>
+              <!-- <button type="button" class="cg warning" (click)="cancel()">
+                  Cancel
+                </button> -->
+              <button type="submit" class="cg primary ms-2" [disabled]="waiting.save"
+                [ngClass]="{ 'in-progress': waiting.save }"
+                *ngIf="api.checkPermissions(['update-settings']) || api.checkPermissions(['add-settings'])">
+                Save
+                <span></span>
+                <span></span>
+                <span></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

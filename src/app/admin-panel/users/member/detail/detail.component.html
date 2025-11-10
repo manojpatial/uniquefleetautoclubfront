@@ -1,0 +1,123 @@
+<div class="main-container">
+  <div class="box">
+    <div class="detail" *ngIf="dataStatus == 'done'; else loader">
+      <div class="header">
+        <h1 class="title">User Detail</h1>
+        <div class="actions" *ngIf="!editMode">
+          <button class="cg primary" (click)="enableForm()">Edit</button>
+        </div>
+      </div>
+      <app-breadcrums [data]="breadCrum"></app-breadcrums>
+      <div>
+        <form [formGroup]="dataForm" (ngSubmit)="submitForm(f)" #f="ngForm" (change)="onFormChange()">
+          <div class="row" style="margin-bottom: 20px;">
+            <div class="col-md-12 col-12">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="cg-input-group">
+                    <label>First Name<span class="mendatory">*</span></label>
+                    <input type="text" formControlName="firstName" class="cg mt-0" placeholder="Enter First Name"
+                      [ngClass]="{ 'form-submitted': f.submitted }" />
+                  </div>
+                  <div *ngIf="ui.checkErrors(g['firstName'], f)" class="errors">
+                    <p *ngIf="g['firstName'].errors?.['required']">
+                      First Name is required
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="cg-input-group">
+                    <label>Last Name<span class="mendatory">*</span></label>
+                    <input type="text" formControlName="lastName" class="cg mt-0" placeholder="Enter Last Name"
+                      [ngClass]="{ 'form-submitted': f.submitted }" />
+                  </div>
+                  <div *ngIf="ui.checkErrors(g['lastName'], f)" class="errors">
+                    <p *ngIf="g['lastName'].errors?.['required']">
+                      Last Name is required
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="cg-input-group">
+                    <label>Email<span class="mendatory">*</span></label>
+                    <input type="text" formControlName="email" class="cg mt-0" placeholder="Enter Email"
+                      [ngClass]="{ 'form-submitted': f.submitted }" readonly  />
+                  </div>
+                  <div *ngIf="ui.checkErrors(g['email'], f)" class="errors">
+                    <p *ngIf="g['email'].errors?.['required']">
+                      Email is required
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="cg-input-group">
+                    <label>State<span class="mendatory">*</span></label>
+                    <select formControlName="stateId" class="cg mt-0" [ngClass]="{ 'form-submitted': f.submitted }">
+                      <option value="">Select State</option>
+                      <option *ngFor="let state of stateList" [value]="state.id">{{ state.name }}</option>
+                    </select>
+                    <div *ngIf="ui.checkErrors(g['stateId'], f)" class="errors">
+                      <p *ngIf="g['stateId'].errors?.['required']">
+                        State is required
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="cg-input-group">
+                    <label>City<span class="mendatory">*</span></label>
+                    <input type="text" formControlName="city" class="cg mt-0" placeholder="Enter City"
+                      [ngClass]="{ 'form-submitted': f.submitted }" />
+                  </div>
+                  <div *ngIf="ui.checkErrors(g['city'], f)" class="errors">
+                    <p *ngIf="g['city'].errors?.['required']">
+                      City is required
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="cg-input-group">
+                    <label>Zip Code<span class="mendatory">*</span></label>
+                    <input type="text" formControlName="zip" class="cg mt-0" placeholder="Enter Zip Code"
+                      [ngClass]="{ 'form-submitted': f.submitted }" />
+                  </div>
+                  <div *ngIf="ui.checkErrors(g['zip'], f)" class="errors">
+                    <p *ngIf="g['zip'].errors?.['required']">
+                      Zip Code is required
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="cg-input-group">
+                    <label>Phone<span class="mendatory">*</span></label>
+                    <input type="text" formControlName="phone" class="cg mt-0" placeholder="Enter Phone"
+                      [ngClass]="{ 'form-submitted': f.submitted }" />
+                  </div>
+                  <div *ngIf="ui.checkErrors(g['phone'], f)" class="errors">
+                    <p *ngIf="g['phone'].errors?.['required']">
+                      Phone is required
+                    </p>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+         
+          </div>
+          <button *ngIf="this.editMode;" type="submit" class="cg primary mx-1" [disabled]="waiting.save || !formUpdated"
+          [ngClass]="waiting.save ? 'in-progress' : ''">
+          Save <span></span><span></span><span></span>
+        </button>
+        <button type="button" class="cg warning" routerLink="/admin/members">
+          Cancel
+        </button>
+        </form>
+      </div>
+    </div>
+    <ng-template #loader>
+      <div class="loader">
+        <img src="/assets/images/rolling-main.svg" alt="spinner" />
+      </div>
+    </ng-template>
+  </div>
+</div>

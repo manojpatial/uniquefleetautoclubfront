@@ -1,0 +1,79 @@
+<h1 class="title">Registered Users Inquiries</h1>
+<app-breadcrums [data]="breadCrum"></app-breadcrums>
+<div class="d-flex justify-content-start align-items-end">
+  <div class="col-md-2">
+    <div class="cg-input-group search-field">
+      <label>Name</label>
+      <div class="group">
+        <input type="text" class="cg mt-0" [(ngModel)]="searchKeyword" (ngModelChange)="searchKeywordChange($event)"
+          placeholder="Name" />
+        </div>
+      </div>
+  </div>
+<div class="col-md-2">
+  <div class="cg-input-group search-field">
+    <label>State</label>
+    <div class="group">
+      <select  class="cg mt-0"  [(ngModel)]="filters.stateId" (change)="filters.page = 1; search()">
+        <option value="">Select State</option>
+        <option *ngFor="let state of stateList" [value]="state.id">{{ state.name }}</option>
+      </select>
+    </div>
+  </div>
+</div>
+   
+      <div class="post search-field">
+        <button [disabled]="waiting.search" [ngClass]="waiting.search ? 'in-progress' : ''" type="button"
+          class="cg secondary" (click)="filters.page = 1; search()">
+          Search
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+ 
+ 
+</div>
+<div class="box">
+  <div class="table-responsive">
+    <table class="cg primary">
+      <thead class="sticky">
+        <tr>
+          <th width="30%">Customer Detail</th>
+          <th class="text-center">Date & Time</th>
+          <th width="50%" class="text-left">Message</th>
+        </tr>
+      </thead>
+      <tbody *ngIf="dataStatus === 'fetching'" [appSkeletonTabelLoader]="loaderOptions"></tbody>
+
+      <tbody *ngIf="queriesList.length > 0 && dataStatus === 'done'">
+        <tr *ngFor="let d of queriesList; let i = index">
+          <td>
+            <strong>Name: </strong>{{ d.user.firstName }} {{ d.user.lastName }}
+            <br />
+            <strong>Email: </strong>{{ d.user.email ? d.user.email : "--" }}
+            <br />
+            <strong>State: </strong>{{ d.user.state.name ? d.user.state.name : "--" }}
+          </td>
+          <td class="text-center">
+            {{ d.created_at | df }}, {{ d.created_at | time }}
+          </td>
+
+          <td >
+            <app-read-more *ngIf="d.message" [text]="d.message" [maxLength]="50"></app-read-more>
+          </td>
+        </tr>
+      </tbody>
+      <tbody *ngIf="dataStatus === 'done' && queriesList.length === 0">
+        <tr>
+          <td colspan="6">
+            <app-no-data-found></app-no-data-found>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<app-ipagination [pagination]="pagination" [activePage]="filters.page" (pageChangeEvent)="setPagination($event)"
+  *ngIf="dataStatus === 'done'"></app-ipagination>

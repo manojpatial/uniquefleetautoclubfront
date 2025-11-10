@@ -1,0 +1,322 @@
+<div class="container-fluid main-body" style="margin-top: 6rem">
+  <div class="heading-wrapper">
+    <div class="row">
+      <div class="col">
+        <div class="d-flex justify-content-between align-items-center flex-wrap mt-3">
+          <!-- <h1 class="main-heading">Dashboard</h1> -->
+        </div>
+      </div>
+    </div>
+
+    <div class="row mt-5" *ngIf="!isLoading">
+      <div class="col-md-6 vehicle-wrapper">
+        <div class="vehicle-list">
+          <div class="vehicle-item" *ngFor="let vehicle of carList" (click)="onCarSelect(vehicle.id ,vehicle.status)"
+            [ngClass]="{'selected': carId === vehicle.id}" style="cursor: pointer;">
+            <!-- <img src="assets/images/truck-icon.svg" alt="Vehicle Image" class="vehicle-image"> -->
+            <i class="fa-solid fa-car car-icon"></i>
+            <div class="detail">
+              <span>{{ vehicle.make }}</span>-
+              <span>{{ vehicle.model}}</span>-
+              <span>{{ vehicle.vin}}</span>-
+              <span>{{ vehicle.year}}</span>
+            </div>
+
+            <span class="vehicle-status"
+              [ngClass]="{'status-green': vehicle.status === 'Active', 'status-yellow': vehicle.status !== 'Active'}"></span>
+          </div>
+          <!--<button class="main-btn main-btn-primary add-car-btn" (click)="openModal(addForm, -1, -1)">Add Car</button>-->
+        </div>
+
+        <button class="add-car-btn" (click)="openModal(addForm, -1, -1)">
+          <i class="fa fa-plus"></i>
+        </button>
+      </div>
+      <div class="col-md-6">
+        <div class="billing-info" *ngIf="!isLoading && stations?.length != 0">
+          <h2>Billing Information</h2>
+          <p> Purchased Date: {{subscriptionsDate.startDate | date: 'dd/MM/yyyy' }}</p>
+          <p> End Date: {{ subscriptionsDate.endDate | date: 'dd/MM/yyyy' }}</p>
+          <button *ngIf="selectedCar.totaled_status == 0" class="main-btn main-btn-primary"
+            (click)="openTotaledCarModal(totaledCarModal, carId,subscriptionsId)">Click here, if you totaled your
+            car</button>
+          <p *ngIf="selectedCar.totaled_status == 1" class="totaled">
+            This Car has been decleared as totaled!
+          </p>
+        </div>
+        <div class="billing-info" *ngIf="!isLoading && stations?.length == 0">
+          <h2>Billing Information</h2>
+          <p> No billing information is available</p>
+        </div>
+
+        <div class="station-wrapper" *ngIf="!subscriptionLoading && stations?.length !== 0">
+          <div class="station" *ngFor="let d of stations">
+            <div class="img-wrapper">
+              <!-- <img src="assets/images/1.1.png" alt=""> -->
+              <img class="thumbnail-image" [defaultImage]="spinnerSVG" [lazyLoad]="ds.downloadLogo(d.id)" />
+            </div>
+            <div class="station-detail">
+              <div class="title">{{d.title}}</div>
+              <div class="address">
+                <!-- <svg width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M3.28926 0.872483C5.32417 -0.309891 7.82542 -0.289225 9.84124 0.926617C11.8372 2.16722 13.0504 4.38134 13.0391 6.76311C12.9926 9.12925 11.6918 11.3534 10.0658 13.0728C9.1273 14.0697 8.07743 14.9512 6.93765 15.6993C6.82026 15.7671 6.69168 15.8126 6.55825 15.8333C6.42982 15.8279 6.30476 15.7899 6.19433 15.7229C4.45422 14.5989 2.92762 13.1641 1.68796 11.4875C0.650645 10.088 0.0613165 8.39726 0 6.6448L0.00464403 6.38986C0.0893392 4.10237 1.32702 2.01263 3.28926 0.872483ZM7.36461 4.68925C6.53737 4.33762 5.58362 4.52866 4.94868 5.17317C4.31374 5.81767 4.12285 6.78852 4.46515 7.63239C4.80745 8.47627 5.61541 9.02672 6.51179 9.02672C7.09902 9.03094 7.66351 8.79572 8.07948 8.37348C8.49545 7.95124 8.72834 7.37706 8.72627 6.77888C8.72939 5.86582 8.19185 5.04088 7.36461 4.68925Z"
+                    fill="#6A6A6A" />
+                </svg>
+                {{d.address}}
+              </div> -->
+                <!-- <div class="phone">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M6.44579 8.72083L5.36663 9.8C5.13913 10.0275 4.77746 10.0275 4.54413 9.80583C4.47996 9.74167 4.41579 9.68333 4.35163 9.61917C3.75079 9.0125 3.20829 8.37667 2.72413 7.71167C2.24579 7.04667 1.86079 6.38167 1.58079 5.7225C1.30663 5.0575 1.16663 4.42167 1.16663 3.815C1.16663 3.41833 1.23663 3.03917 1.37663 2.68917C1.51663 2.33333 1.73829 2.00667 2.04746 1.715C2.42079 1.3475 2.82913 1.16667 3.26079 1.16667C3.42413 1.16667 3.58746 1.20167 3.73329 1.27167C3.88496 1.34167 4.01913 1.44667 4.12413 1.59833L5.47746 3.50583C5.58246 3.65167 5.65829 3.78583 5.71079 3.91417C5.76329 4.03667 5.79246 4.15917 5.79246 4.27C5.79246 4.41 5.75163 4.55 5.66996 4.68417C5.59413 4.81833 5.48329 4.95833 5.34329 5.09833L4.89996 5.55917C4.83579 5.62333 4.80663 5.69917 4.80663 5.7925C4.80663 5.83917 4.81246 5.88 4.82413 5.92667C4.84163 5.97333 4.85913 6.00833 4.87079 6.04333C4.97579 6.23583 5.15663 6.48667 5.41329 6.79C5.67579 7.09333 5.95579 7.4025 6.25913 7.71167C6.31746 7.77 6.38163 7.82833 6.43996 7.88667C6.67329 8.11417 6.67913 8.4875 6.44579 8.72083Z"
+                    fill="#6A6A6A" />
+                  <path
+                    d="M12.8158 10.6925C12.8158 10.8558 12.7866 11.025 12.7283 11.1883C12.7108 11.235 12.6933 11.2817 12.67 11.3283C12.5708 11.5383 12.4425 11.7367 12.2733 11.9233C11.9875 12.2383 11.6725 12.4658 11.3166 12.6117C11.3108 12.6117 11.305 12.6175 11.2991 12.6175C10.955 12.7575 10.5816 12.8333 10.1791 12.8333C9.58414 12.8333 8.94831 12.6933 8.27748 12.4075C7.60664 12.1217 6.93581 11.7367 6.27081 11.2525C6.04331 11.0833 5.81581 10.9142 5.59998 10.7333L7.50748 8.82583C7.67081 8.94833 7.81664 9.04167 7.93914 9.10583C7.96831 9.1175 8.00331 9.135 8.04414 9.1525C8.09081 9.17 8.13748 9.17583 8.18998 9.17583C8.28914 9.17583 8.36498 9.14083 8.42914 9.07667L8.87248 8.63917C9.01831 8.49333 9.15831 8.3825 9.29248 8.3125C9.42664 8.23083 9.56081 8.19 9.70664 8.19C9.81747 8.19 9.93414 8.21333 10.0625 8.26583C10.1908 8.31833 10.325 8.39417 10.4708 8.49333L12.4016 9.86417C12.5533 9.96917 12.6583 10.0917 12.7225 10.2375C12.7808 10.3833 12.8158 10.5292 12.8158 10.6925Z"
+                    fill="#6A6A6A" />
+                </svg>
+                {{d.phone}}
+              </div> -->
+              </div>
+            </div>
+          </div>
+
+          <div class="station-wrapper no-plan" *ngIf="!subscriptionLoading && stations?.length == 0 && carId > 0">
+            <p>You have not subscribed any plan yet for this car!!</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <div class="lodder" *ngIf="isLoading">
+    <app-component-loader></app-component-loader>
+  </div>
+
+
+  <!--<ng-template #addForm>
+  <div class="modal-body">
+    <h2 class="modal-title pull-left">{{ modalTitle }}</h2>
+    <form [formGroup]="dataForm" (ngSubmit)="submitForm(f)" #f="ngForm">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="cg-input-group">
+            <label>Make<span class="mendatory">*</span></label>
+            <input type="text" formControlName="make" class="cg mt-0" placeholder="Enter Make"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+            <div *ngIf="ui.checkErrors(g['make'], f)" class="errors">
+              <p *ngIf="g['make'].errors?.['required']">Make is required</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="cg-input-group">
+            <label>Model<span class="mendatory">*</span></label>
+            <input type="text" formControlName="model" class="cg mt-0" placeholder="Enter Model"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+            <div *ngIf="ui.checkErrors(g['model'], f)" class="errors">
+              <p *ngIf="g['model'].errors?.['required']">Model is required</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-md-6">
+          <div class="cg-input-group">
+            <label>Year<span class="mendatory">*</span></label>
+            <input type="number" formControlName="year" class="cg mt-0" placeholder="Enter Year"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+            <div *ngIf="ui.checkErrors(g['year'], f)" class="errors">
+              <p *ngIf="g['year'].errors?.['required']">Year is required</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="cg-input-group">
+            <label>VIN Number<span class="mendatory">*</span></label>
+            <input type="text" formControlName="vin" class="cg mt-0" placeholder="Enter VIN Number"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+            <div *ngIf="ui.checkErrors(g['vin'], f)" class="errors">
+              <p *ngIf="g['vin'].errors?.['required']">VIN Number is required</p>
+              <p *ngIf="g['vin'].errors?.['pattern']">VIN Number must be 16 digits exactly</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-md-6">
+          <div class="cg-input-group">
+            <label style="text-align: left;">Subscription<span class="mendatory">*</span></label>
+            <select formControlName="planId" class="cg mt-0">
+              <option value="">Select Subscription</option>
+              <option *ngFor="let p of plansList" [value]="p.id">{{ p.title }}</option>
+            </select>
+           
+          </div>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-md-12 d-flex justify-content-end align-items-center">
+          <button type="button" class="main-btn main-btn-cancel" (click)="cancel()">Cancel</button>
+          <button type="submit" class="main-btn primary ms-2" [disabled]="waiting.save"
+            [ngClass]="{ 'in-progress': waiting.save }">
+            Next
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</ng-template>
+-->
+  <ng-template #addForm>
+    <div class="modal-container">
+      <div class="cross" (click)="cancel()">
+        <i class="fa-solid fa-circle-xmark"></i>
+      </div>
+      <div class="modal-header">
+        <div class="tab" [ngClass]="{'active': currentStep === 'carDetails'}" (click)="setStep('carDetails')">
+          <span class="tab-number">1</span>Car Details
+        </div>
+        <div class="tab" [ngClass]="{'active': currentStep === 'subscription'}" (click)="setStep('subscription')">
+          <span class="tab-number">2</span>Subscriptions
+        </div>
+
+      </div>
+      <div class="modal-body">
+        <p class="error-msg" *ngIf="gotError"> {{ errorMsg }}</p>
+        <div *ngIf="currentStep === 'carDetails'">
+          <!-- <h2>Car Details</h2> -->
+          <form [formGroup]="dataForm" (ngSubmit)="submitForm(f)" #f="ngForm">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="make">Make<span class="mendatory">*</span></label>
+                  <input type="text" [(ngModel)]="carDetails.make" name="make" formControlName="make"
+                    placeholder="Enter Make">
+
+                  <div *ngIf="ui.checkErrors(g['make'], f)" class="errors">
+                    <p *ngIf="g['make'].errors?.['required']">Make is required</p>
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="model">Model<span class="mendatory">*</span></label>
+                  <input type="text" formControlName="model" placeholder="Enter Model">
+
+                  <div *ngIf="ui.checkErrors(g['model'], f)" class="errors">
+                    <p *ngIf="g['model'].errors?.['required']">Model is required</p>
+                  </div>
+
+                </div>
+              </div>
+
+
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="year">Year<span class="mendatory">*</span></label>
+                  <input type="number" formControlName="year" placeholder="Year">
+
+                  <div *ngIf="ui.checkErrors(g['year'], f)" class="errors">
+                    <p *ngIf="g['year'].errors?.['required']">Year is required</p>
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="vin">VIN<span class="mendatory">*</span></label>
+                  <input type="text" formControlName="vin" placeholder="Enter VIN">
+
+                  <div *ngIf="ui.checkErrors(g['vin'], f)" class="errors">
+                    <p *ngIf="g['vin'].errors?.['required']">VIN Number is required</p>
+                    <p *ngIf="g['vin'].errors?.['pattern']">VIN Number must be 16 digits exactly</p>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+          </form>
+        </div>
+        <div *ngIf="currentStep === 'subscription'">
+          <!-- <h2 class="sub">Subscriptions</h2> -->
+
+          <div class="subscription-cards-container">
+            <div class="subscription-card" *ngFor="let subscription of plansList"
+              [ngClass]="{'selected': selectedSubscription === subscription}"
+              (click)="selectSubscription(subscription)">
+              <div class="title-container">
+                <p class="plan-title">{{ subscription.title }}</p>
+              </div>
+              <!-- <p class="amount"> ${{ subscription.price }}</p> -->
+              <div class="amount-container">
+                <p class="amount">
+                  <span class="dollar-sign">$</span>{{ subscription.mainAmount }}<span class="decimal">.{{
+                    subscription.decimalAmount }}</span>
+                </p>
+              </div>
+              <p class="year-label">Yearly</p>
+
+              <p class="description">{{ subscription.title }}</p>
+              <!--<p>Start Date: {{ subscription.created_at | df }}</p>-->
+              <!--<p>End Date: {{ subscription.endDate }}</p>-->
+
+              <div class="subscribe-btn">
+                <button type="button" (click)="subscribePlan(subscription.id)">SUBSCRIBE</button>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="button-group-bottom">
+        <button type="button" (click)="cancel()" *ngIf="currentStep === 'carDetails'">Cancel</button>
+          <button type="submit" *ngIf="currentStep === 'carDetails'" (click)="setStep('subscription')" [disabled]="waiting.save"
+                [ngClass]="{ 'in-progress': waiting.save }">
+                Save & Next 
+                <span></span>
+                <span></span>
+                <span></span>
+              </button>
+        <button type="button" (click)="cancel()" *ngIf="currentStep === 'subscription'">I'll subscribe later</button>
+        <!-- <i class="fa fa-arrow-right"></i> -->
+
+      </div>
+    </div>
+
+
+  </ng-template>
+  <ng-template #totaledCarModal>
+    <div class="modal-container">
+      <div class="modal-header" *ngIf="!resposneLoaded">
+        <h2 class="modal-title pull-left">{{ modalTitle }}</h2>
+      </div>
+      <div class="modal-body">
+        <ng-container *ngIf="resposneLoaded">
+          <p class="code-text">Your car has been marked asa totaled.</p>
+          <p class="code-text">Now you can use following code to get discount in your subscription of a new car!</p>
+          <p class="code"> <strong>{{ code.code }}</strong></p>
+        </ng-container>
+        <p class="totaled-text" *ngIf="!resposneLoaded">If you've totaled your car, you can get a discount of
+          {{dicoutPercentage}}% with your new car subscription.</p>
+      </div>
+      <div class="button-group-bottom" *ngIf="!resposneLoaded">
+        <button type="button" (click)="cancelTotaledCar()">No, Thank you!</button>
+        <button type="button" (click)="handleTotaledCar(carId ,subscriptionsId)" [disabled]="waiting.save"
+          [ngClass]="waiting.save ? 'in-progress' : ''">
+          Yes, I've totaled my car <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div *ngIf="resposneLoaded" class="mid-btn">
+        <button type="button" (click)="cancelTotaledCar()">OK</button>
+      </div>
+    </div>
+  </ng-template>

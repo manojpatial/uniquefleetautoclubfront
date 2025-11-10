@@ -1,0 +1,20 @@
+<h1 class="title">Privacy Policy</h1>
+<app-breadcrums [data]="breadCrum"></app-breadcrums>
+<div class="box" style="padding: 5px 15px" *ngIf="dataStatus == 'done'; else loader">
+  <div class="title-wrapper">
+    <h2 class="title"></h2>
+    <button *ngIf="api.checkPermissions(['add-page']) || api.checkPermissions(['update-page'])"
+      class="primary cg ms-3 mt-2 mb-2" (click)="saveContent()" [disabled]="saveLoading"
+      [ngClass]="saveLoading ? 'in-progress' : ''">Save <span></span><span></span><span></span></button>
+  </div>
+  <div class="box-container">
+    <quill-editor style="height: 330px; width:100%; background: #fff;" [(ngModel)]="dataToSend['content']"
+      (onEditorCreated)="created($event)" [modules]="editorConfig"></quill-editor>
+  </div>
+</div>
+
+<ng-template #loader>
+  <div class="loader">
+    <img src="/assets/images/rolling-main.svg" alt="spinner" />
+  </div>
+</ng-template>

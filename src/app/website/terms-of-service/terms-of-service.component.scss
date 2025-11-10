@@ -1,0 +1,33 @@
+$secondary-bg-color: #cbe5f7;
+$description-text-color: #6a6a6a;
+$hedaing-text-color: #4c4c4c;
+$primary-color: #193f54;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Karla";
+}
+
+.registration-container {
+  .registration-box {
+    width: 100%;
+    position: relative;
+    margin-top: 3rem;
+
+    .heading {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 42.08px;
+      text-align: center;
+      color: $hedaing-text-color;
+    }
+    .successfully-registered{
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 18.7px;
+      text-align: center;
+      color: $description-text-color;
+    }
+  }
+}

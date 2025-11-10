@@ -1,0 +1,204 @@
+<h1 class="title">Plans</h1>
+<app-breadcrums [data]="breadCrum"></app-breadcrums>
+<div class="d-flex justify-content-end align-items-end" >
+  <div class="cg-input-group">
+    <button class="cg primary" [disabled]="dataStatus == 'fetching'" (click)="openModal(addForm, -1, -1)"
+      *ngIf="api.checkPermissions(['add-subscription-plan'])">
+      Add New
+    </button>
+  </div>
+</div>
+<div class="box">
+  <div class="table-responsive">
+    <table class="cg primary">
+      <thead class="sticky">
+        <tr>
+          <th style="width: 20%">Title</th>
+          <th class="text-center" style="width: 10%">Price</th>
+          <th class="text-center" style="width: 40%">Description</th>
+          <th class="text-center" style="width: 10%">Status</th>
+          <th class="text-center" style="width: 20%">Actions</th>
+        </tr>
+      </thead>
+      <tbody *ngIf="dataStatus === 'fetching'" [appSkeletonTabelLoader]="loaderOptions"></tbody>
+
+      <tbody *ngIf="plansList.length > 0 && dataStatus === 'done'">
+        <tr *ngFor="let d of plansList; let i = index">
+          <td>
+            {{ d.title? d.title: '--' }}
+          </td>
+          <td class="text-center">
+            <div>
+              <p>${{ d.price }}/year</p>
+            </div>
+          </td>
+
+          <td class="d-flex justify-content-center align-items-center">
+            <app-read-more *ngIf="d.description !== null" [text]="d.description" [maxLength]="50"></app-read-more>
+          </td>
+          <td class="text-center">
+            <div *ngIf="d.status === 'Inactive'" class="cg-badge warning">
+              Inactive
+            </div>
+            <div *ngIf="d.status === 'Active'" class="cg-badge success">
+              Active
+            </div>
+          </td>
+          <td class="text-center">
+            <button class="cg primary sm m-1" type="button" (click)="openModal(addForm, d.id, i)"
+              *ngIf="api.checkPermissions(['update-subscription-plan'])">
+              <i class="fa fa-edit"></i>
+            </button>
+            <button style="width: 65px"
+              *ngIf="d.status === 'Active' && api.checkPermissions(['deactivate-subscription-plan'])" type="button"
+              (click)="statusConfirmingModal(changeStatusInactive, d.id, i, 'Inactive')"
+              class="sm cg btn-mr m-1 warning m-1">Deactivate</button>
+            <button style="width: 65px"
+              *ngIf="d.status === 'Inactive' && api.checkPermissions(['activate-subscription-plan'])" type="button"
+              (click)="statusConfirmingModal(changeStatusActive, d.id, i, 'Active')"
+              class="sm cg btn-mr success m-1">Activate</button>
+            <button class="cg danger sm m-1" type="button" (click)="confirmDelModal(confirmDel, i)"
+              *ngIf="api.checkPermissions(['delete-subscription-plan'])">
+              <i class="fa fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+      <tbody *ngIf="dataStatus === 'done' && plansList.length === 0">
+        <tr>
+          <td colspan="5">
+            <app-no-data-found></app-no-data-found>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<app-ipagination [pagination]="pagination" [activePage]="filters.page" (pageChangeEvent)="setPagination($event)"
+  *ngIf="dataStatus === 'done'"></app-ipagination>
+
+<ng-template #addForm>
+  <div class="modal-body">
+    <h2 class="modal-title pull-left">{{ modalTitle }}</h2>
+    <form [formGroup]="dataForm" (ngSubmit)="save(f)" #f="ngForm">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="cg-input-group">
+            <label>Title<span class="mendatory">*</span></label>
+            <input type="text" formControlName="title" class="cg mt-0" placeholder="Enter Title"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+          </div>
+          <div *ngIf="ui.checkErrors(g['title'], f)" class="errors">
+            <p *ngIf="g['title'].errors?.['required']">Title is required</p>
+          </div>
+        </div>
+        <div class="col-md-6" *ngIf="g.id.value == null">
+          <div class="cg-input-group">
+            <label>Price ($)<span class="mendatory">*</span></label>
+            <input type="number" formControlName="price" class="cg mt-0" placeholder="Enter Price"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+          </div>
+          <div *ngIf="ui.checkErrors(g['price'], f)" class="errors">
+            <p *ngIf="g['price'].errors?.['required']">Price is required</p>
+            <p *ngIf="g['price'].errors?.['min']">
+              Price must be at least 1
+            </p>
+            <p *ngIf="g['price'].errors?.['max']">
+              Price cannot exceed 999999.99
+            </p>
+          </div>
+        </div>
+
+
+        <div class="col-md-6">
+          <div class="cg-input-group">
+            <label>Service Station <span class="mendatory">*</span></label>
+            <ng-select [multiple]="true" class="select" formControlName="serviceStationIds"
+              placeholder="Select Services" [ngClass]="{ 'form-submitted': f.submitted }">
+              <ng-option *ngFor="let item of serviceStations" [value]="item.id">{{
+                item.title
+                }}</ng-option>
+            </ng-select>
+          </div>
+          <div *ngIf="ui.checkErrors(g.serviceStationIds, f)" class="errors">
+            <p *ngIf="g.serviceStationIds.errors?.required">
+              Service Station is required
+            </p>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="cg-input-group">
+            <label>Description<span class="mendatory">*</span></label>
+            <textarea placeholder="Description..." class="cg" rows="5" cols="20" formControlName="description"
+              [ngClass]="{ 'form-submitted': f.submitted }"></textarea>
+
+          </div>
+          <div *ngIf="ui.checkErrors(g['description'], f)" class="errors">
+            <p *ngIf="g['description'].errors?.['required']">Description is required</p>
+          </div>
+        </div>
+
+      </div>
+      <div class="mt-3">
+        <button type="submit" class="cg primary mx-1" [disabled]="waiting.save"
+          [ngClass]="waiting.save ? 'in-progress' : ''">
+          {{g.id.value? 'Update': 'Save'}} <span></span><span></span><span></span>
+        </button>
+        <button type="button" class="cg warning" (click)="cancelButton(f)">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</ng-template>
+
+<ng-template #confirmDel>
+  <div class="modal-body text-center">
+    <p>Are you sure that you want to delete Plan?</p>
+    <button [disabled]="waiting.save" [ngClass]="{ 'in-progress': waiting.save }" type="button" class="cg primary mx-1"
+      (click)="delete()">
+      Yes
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <button type="button" class="cg warning" (click)="modalRef.hide()">
+      No
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #changeStatusActive>
+  <div class="modal-body text-center">
+    <h2 class="primary">Confirmation</h2>
+    <p>Are you sure that you want change the status to Active?</p>
+    <button type="button" class="cg primary mx-1" (click)="changeStatusToActive()"
+      [disabled]="waiting.userStatus[this.selectedIndex]"
+      [ngClass]="waiting.userStatus[this.selectedIndex] ? 'in-progress' : ''">
+      <div class="loading-dots">
+        Yes <span></span><span></span><span></span>
+      </div>
+    </button>
+    <button type="button" class="cg warning" (click)="modalRef.hide()">
+      No
+    </button>
+  </div>
+</ng-template>
+<ng-template #changeStatusInactive>
+  <div class="modal-body text-center">
+    <h2 class="primary">Confirmation</h2>
+    <p>Are you sure that you want change the status to Inactivate?</p>
+    <button type="button" class="cg primary mx-1" (click)="changeStatusToInactive()"
+      [disabled]="waiting.userStatus[this.selectedIndex]"
+      [ngClass]="waiting.userStatus[this.selectedIndex] ? 'in-progress' : ''">
+      <div class="loading-dots">
+        Yes <span></span><span></span><span></span>
+      </div>
+    </button>
+    <button type="button" class="cg warning btn-mr" (click)="modalRef.hide()">
+      No
+    </button>
+  </div>
+</ng-template>

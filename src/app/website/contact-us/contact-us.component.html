@@ -1,0 +1,152 @@
+<div class="main-body mt-5">
+  <div class="row getin-touch">
+    <h1 class="contact-heading">Get In Touch</h1>
+    <p class="contact-description mt-4">
+      Ready to experience the difference with Unique Fleet Auto Club? Contact us
+      today to learn more about our services and how we can help you drive with
+      confidence, convenience, and uniqueness.
+    </p>
+  </div>
+
+  <form #f="ngForm" [formGroup]="contactForm" (ngSubmit)="submitMessage(f)">
+    <div class="row contact-form">
+      <div class="col-lg-6 col-12 px-4 d-flex flex-column justify-content-center gap-3">
+        <h1 class="contact-form-heading">Contact Us</h1>
+        <p class="contact-form-description">
+          A clear call-to-action prompting visitors to get in touch with the
+          company for more information or to sign up for the services. Include a
+          simple contact form or contact details such as phone number and email
+          address. (coming soon for email and phone number)
+        </p>
+
+        <div class="input-group" *ngIf="!user">
+          <div class="main-input">
+            <input type="text" placeholder="Enter Name" formControlName="name" />
+          </div>
+          <div *ngIf="ui.checkErrors(g.name, f)" class="errors">
+            <p *ngIf="g.name.errors?.required">Name is required</p>
+          </div>
+        </div>
+        <div class="input-group" *ngIf="!user">
+          <div class="main-input">
+            <input type="text" placeholder="Enter Email" formControlName="email" />
+          </div>
+          <div *ngIf="ui.checkErrors(g.email, f)" class="errors">
+            <p *ngIf="g.email.errors?.required">Email is required</p>
+            <p *ngIf="g.email.errors?.['email']">Email is incorrect</p>
+          </div>
+        </div>
+        <div class="d-flex justify-content-between">
+          <div>
+            <button type="button" class="btns">Google Review</button>
+          </div>
+          <div>
+            <button type="button" class="btns" *ngIf="user" (click)="openModal(addForm)">Testimonial</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 col-12 px-4 d-flex flex-column justify-content-center align-items-end">
+        <div class="input-group">
+          <div class="main-input">
+            <textarea placeholder="Your Message" formControlName="message"></textarea>
+          </div>
+          <div *ngIf="ui.checkErrors(g.message, f)" class="errors">
+            <p *ngIf="g.message.errors?.required">Message is required</p>
+          </div>
+        </div>
+        <div class="main-btn">
+          <button type="submit" class="btns mt-4" [disabled]="inprogress" [class.in-progress]="inprogress">
+            SUBMIT MESSAGE
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+<ng-template #addForm>
+  <div class="modal-container">
+    <div class="modal-body">
+      <h2 class="modal-title pull-left" style="margin-bottom: 20px;">{{ modalTitle }}</h2>
+      <form [formGroup]="dataForm" #f="ngForm">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="photo_upload">
+              <label>
+                <input type="file" id="thubnail-file" (change)="openThumbnailModal($event, thumbnailModal)" />
+                <div class="upload_photo" (click)="browseThumbnailImage()">
+                  <label class="custom-file-upload" *ngIf="thumbnailImage === ''">
+                    <img [defaultImage]="spinnerSVG" [lazyLoad]="ds.downloadLogo(id)" alt="Image Not Found"
+                      border-radius="10%" />
+                  </label>
+                  <img class="thumbnail-image" *ngIf="thumbnailImage !== ''" [src]="thumbnailImage"
+                    border-radius="10%" />
+                </div>
+              </label>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label>Rating<span class="mendatory">*</span></label>
+              <div class="stats">
+                <app-star-rating [rating]="currentRating" [maxRating]="5" [interactive]="true"
+                  (ratingChange)="onRatingChange($event)"></app-star-rating>
+              </div>
+              <!-- <input type="number" class="cg" formControlName="rating" min="0" max="5" placeholder="Enter Rating "
+                [ngClass]="{ 'form-submitted': f.submitted }"> -->
+            </div>
+            <!-- <div *ngIf="ui.checkErrors(d.rating, f)" class="errors">
+              <p *ngIf="d.rating.errors.required">Rating is required</p>
+              <p *ngIf="d.rating.errors.min">Rating must be at least 0</p>
+              <p *ngIf="d.rating.errors.max">Rating cannot be more than 5</p>
+            </div>  -->
+
+          </div>
+          <div class="col-md-12">
+            <div class="form-group">
+              <label>Description<span class="mendatory">*</span></label>
+              <textarea class="cg" placeholder="Description..." rows="5" cols="20" formControlName="description"
+                [ngClass]="{ 'form-submitted': f.submitted }"></textarea>
+
+            </div>
+            <div *ngIf="ui.checkErrors(d['description'], f)" class="errors">
+              <p *ngIf="d['description'].errors?.['required']">Description is required</p>
+            </div>
+          </div>
+
+        </div>
+        <div class="button-group-bottom">
+          <button type="button" class="save" (click)="cancel(f)">Cancel</button>
+          <button type="button" class="cancel" (click)="save(f)" [disabled]="testimonialInprogress"
+            [class.in-progress]="testimonialInprogress">Save
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</ng-template>
+<ng-template #thumbnailModal>
+  <div class="modal-header">
+    <h5 class="modal-title thumbnail-modal">Choose Image</h5>
+  </div>
+
+  <div class="modal-body">
+    <image-cropper [imageChangedEvent]="thmbnailChangedEvent" [maintainAspectRatio]="true" [aspectRatio]="1 / 1"
+      (imageCropped)="croppedThumbnail = $event.blob"> </image-cropper>
+  </div>
+
+  <div class="modal-footer">
+    <div class="button-group-bottom">
+      
+      <button type="button" class="save" (click)="thumbnailModalRef.hide()">Cancel</button>
+      <button type="button" class="cancel" (click)="cropComplete()">Save</button>
+    </div>
+  </div>
+</ng-template>

@@ -1,0 +1,19 @@
+.table-responsive {
+    height: calc(100vh - 172px);
+}
+
+.table-container {
+    max-height: 200px;
+    padding-right: 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+hr {
+    margin: 0;
+    padding: 0;
+}
+
+.mb-4 {
+    margin-bottom: 0rem !important;
+}

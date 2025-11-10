@@ -1,0 +1,13 @@
+.box-container {
+    margin-top: 5px;
+    background: #ccc;
+    padding: 7px 10px;
+    border-radius: 10px;
+  }
+  .loader {
+    text-align: center;
+}
+    .img {
+      height: 100px;
+    }
+  

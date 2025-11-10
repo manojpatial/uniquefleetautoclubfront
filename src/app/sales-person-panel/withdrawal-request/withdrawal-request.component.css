@@ -1,0 +1,19 @@
+.table-responsive {
+    height: calc(100vh - 210px);
+}
+
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.balance {
+    padding: 7px;
+    font-size: 27px;
+}
+
+.btns-container{
+    display: flex;
+    justify-content: end;
+}

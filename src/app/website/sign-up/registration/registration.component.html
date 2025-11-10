@@ -1,0 +1,147 @@
+<div class="body-wrapper">
+  <div class="container-fluid">
+    <div class="main-box">
+      <h1>{{ pageTitle }}</h1>
+      <div class="notice">
+        <span class="signup-link">
+          Already have an account?
+          <a routerLink="/login">click here</a> to login!
+        </span>
+        <p class="info"><svg class="sav" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <path
+              d="M256 32c14.2 0 27.3 7.5 34.5 19.8l216 368c7.3 12.4 7.3 27.7 .2 40.1S486.3 480 472 480L40 480c-14.3 0-27.6-7.7-34.7-20.1s-7-27.8 .2-40.1l216-368C228.7 39.5 241.8 32 256 32zm0 128c-13.3 0-24 10.7-24 24l0 112c0 13.3 10.7 24 24 24s24-10.7 24-24l0-112c0-13.3-10.7-24-24-24zm32 224a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z" />
+          </svg>
+          Following information should match with your payment information!</p>
+
+      </div>
+      <form (ngSubmit)="register()" #f="ngForm" [formGroup]="regForm">
+        <div class="row">
+          <div class="col-md-6 input-group" [class.input-err]="ui.checkErrors(g['firstName'], f)">
+            <div class="main-input">
+              <label>First Name<span class="mendatory">*</span></label>
+              <input type="text" placeholder="Enter First Name" formControlName="firstName" />
+            </div>
+            <div *ngIf="ui.checkErrors(g['firstName'], f)" class="errors">
+              <p *ngIf="g['firstName'].errors?.['required']">First Name is required</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 input-group" [class.input-err]="ui.checkErrors(g['lastName'], f)">
+            <div class="main-input">
+              <label>Last Name<span class="mendatory">*</span></label>
+              <input type="text" placeholder="Enter Last Name" formControlName="lastName" />
+            </div>
+            <div *ngIf="ui.checkErrors(g['lastName'], f)" class="errors">
+              <p *ngIf="g['lastName'].errors?.['required']">Last Name is required</p>
+
+            </div>
+          </div>
+          <div class="col-md-6 input-group" [class.input-err]="ui.checkErrors(g['email'], f)">
+            <div class="main-input">
+              <label>Email<span class="mendatory">*</span></label>
+              <input type="text" placeholder="Enter email address" formControlName="email" />
+            </div>
+            <div class="checkbox">
+              <label>
+                <input type="checkbox" [(ngModel)]="isEmailVerified" [ngModelOptions]="{standalone: true}" />
+                I've checked my email and verified it.<span class="mendatory">*</span> </label>
+              <div *ngIf="ui.checkErrors(g['email'], f)" class="errors">
+                <p *ngIf="g['email'].errors?.['required']">Email is required</p>
+                <p *ngIf="g['email'].errors?.['email']">Email is incorrect</p>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="col-md-6 input-group" [class.input-err]="ui.checkErrors(g['phone'], f)">
+            <div class="main-input">
+              <label>Phone Number<span class="mendatory">*</span></label>
+              <input type="number" placeholder="Enter phone number" formControlName="phone" />
+            </div>
+            <div *ngIf="ui.checkErrors(g['phone'], f)" class="errors">
+              <p *ngIf="g['phone'].errors?.['required']">Phone Number is required</p>
+              <p *ngIf="g['phone'].errors.pattern">Invalid phone number format.</p>
+            </div>
+          </div>
+          <div class="col-md-6 input-group" [class.input-err]="ui.checkErrors(g['stateId'], f)">
+            <div class="main-input">
+              <label>State<span class="mendatory">*</span></label>
+              <select formControlName="stateId">
+                <option [value]="null" disabled selected hidden>Select state</option>
+                <option [value]="state.id" *ngFor="let state of stateList">{{ state.name }}</option>
+              </select>
+            </div>
+            <div *ngIf="ui.checkErrors(g['stateId'], f)" class="errors">
+              <p *ngIf="g['stateId'].errors?.['required']">State is required</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 input-group" [class.input-err]="ui.checkErrors(g['city'], f)">
+            <div class="main-input">
+              <label>City<span class="mendatory">*</span></label>
+              <input type="text" placeholder="Enter City" formControlName="city" />
+            </div>
+            <div *ngIf="ui.checkErrors(g['city'], f)" class="errors">
+              <p *ngIf="g['city'].errors?.['required']">City is required</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 input-group" [class.input-err]="ui.checkErrors(g['zip'], f)">
+            <div class="main-input">
+              <label>Zip Code<span class="mendatory">*</span></label>
+              <input type="text" placeholder="Enter zip code" formControlName="zip" />
+            </div>
+            <div *ngIf="ui.checkErrors(g['zip'], f)" class="errors">
+              <p *ngIf="g['zip'].errors?.['required']">Zip Code is required</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 input-group" [class.input-err]="ui.checkErrors(g['password'], f)">
+            <div class="main-input">
+              <label>Password<span class="mendatory">*</span></label>
+              <input type="password" placeholder="Enter confirm password" formControlName="password" />
+            </div>
+            <div *ngIf="ui.checkErrors(g['password'], f)" class="errors">
+              <p *ngIf="g['password'].errors?.['required']">Password is required</p>
+              <p *ngIf="g['password'].errors.pattern">
+                Password needs to be at least 8 characters long, including an uppercase letter, a lowercase letter, a
+                digit, and a special symbol.
+              </p>
+            </div>
+          </div>
+
+
+          <div class="col-md-6 input-group" [class.input-err]="ui.checkErrors(g['password_confirmation'], f)">
+            <div class="main-input">
+              <label>Confirm Password<span class="mendatory">*</span></label>
+              <input type="password" placeholder="Enter password" formControlName="password_confirmation" />
+            </div>
+            <div *ngIf="ui.checkErrors(g['password_confirmation'], f)" class="errors">
+              <p *ngIf="g['password_confirmation'].errors?.['required']">Confirm Password is required</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 input-group">
+            <div class="main-input">
+              <label>Referral Code (Optional)</label>
+              <input type="text" placeholder="Enter referral code" formControlName="referralCode" />
+            </div>
+          </div>
+
+
+          <div class="note">
+            <p>If you didn't receive email after signing up, please check spam!</p>
+          </div>
+          <div class="main-btn">
+            <button type="submit" class="cg primary" [class.in-progress]="inprogress">
+              SIGNUP
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

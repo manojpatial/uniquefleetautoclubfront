@@ -1,0 +1,37 @@
+<div class="main-body">
+  <div class="main-heading">News</div>
+  <div
+    class="subscription-list-wrapper"
+  >
+    <div class="sub" *ngFor="let news of newsList; let i = index">
+      <div class="title">
+        {{ news.title }}
+      </div>
+      <div class="price" [innerHTML]="transformHtml(newsList[i].description | truncate: 150)">
+        ${{ news.description }}
+      </div>
+      <div class="main-btn">
+        <button
+        routerLink="/news/detail" [queryParams]="{
+          id: news.id}"
+        >
+          View Detail
+          <span></span> 
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div
+    class="no-data-found"
+    *ngIf="!isLoading && newsList.length == 0"
+    style="margin-top: 40px"
+  >
+    <app-page-not-found></app-page-not-found>
+  </div>
+  <div class="lodder" *ngIf="isLoading">
+    <app-component-loader></app-component-loader>
+  </div>
+</div>
+

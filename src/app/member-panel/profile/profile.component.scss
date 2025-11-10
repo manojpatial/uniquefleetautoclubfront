@@ -1,0 +1,177 @@
+$primary-color: #193F54;
+$secondary-color: #164B84;
+$font-color: #6A6A6A;
+$dark-gray: #4C4C4C;
+
+.container-fluid {
+  padding: 0px 125px;
+
+  @media (max-width: 1100px) {
+    padding: 0px;
+  }
+}
+
+.heading-wrapper {
+  padding: 1rem 5rem;
+}
+
+.main-box {
+  width: 1100px;
+  background-color: white;
+  padding: 35px;
+  position: relative;
+  border-radius: 20px;
+  box-shadow: 0px 12.6px 30.62px 0px #0c91e92c;
+
+  @media(max-width: 550px) {
+    padding: 35px 10px;
+    box-shadow: none;
+  }
+
+  .logo-div {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+    margin-top: 20px;
+  }
+
+  @media(max-width: 580px) {
+    min-height: 100vh;
+  }
+
+  .heading {
+    color: $dark-gray;
+    font-size: 32px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .notice {
+    width: 100%;
+    padding: 24px;
+    background-color: #F4F7FF;
+    border-radius: 4px;
+    margin-top: 14px;
+    margin-bottom: 20px;
+
+    @media(max-width: 580px) {
+      text-align: center;
+    }
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .forget {
+    width: 100%;
+    text-align: center;
+
+    p {
+      color: $primary-color;
+      opacity: 0.7;
+      cursor: pointer;
+      transition: 0.4s;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration-line: underline;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+.input-group {
+  width: 100%;
+
+  .main-input {
+    width: 100%;
+    position: relative;
+
+    input,
+    select {
+      width: 100%;
+      height: 50px;
+      border: 1px solid #E5E5E5;
+      outline: none;
+      background: none;
+      padding: 0px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: $primary-color;
+      margin-bottom: 5px;
+
+      &:focus {
+        border-color: $primary-color;
+
+        color: $primary-color;
+      }
+    }
+
+    label {
+      color: $font-color;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 500;
+
+
+    }
+  }
+}
+
+.input-err {
+  .main-input {
+    input {
+      border-color: red;
+    }
+
+    .label {
+      color: red;
+    }
+  }
+
+  .error {
+    padding: 5px 0px;
+
+    p {
+      color: red;
+      padding-left: 5px;
+    }
+  }
+}
+
+.main-btn {
+  width: 10%;
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50px;
+  border: none;
+  margin: 5px;
+  border-radius: 6px;
+  transition: all 0.4s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.main-btn-cancel {
+  background-color: transparent;
+  color: $primary-color;
+  border: 1px solid $primary-color;
+
+}
+
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

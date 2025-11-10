@@ -1,0 +1,288 @@
+<h1 class="title">Members</h1>
+<app-breadcrums [data]="breadCrum"></app-breadcrums>
+<div class="d-flex justify-content-start align-items-end">
+  <div class="cg-input-group search-field">
+    <label>Name Or Email</label>
+    <div class="group">
+      <input type="text" class="cg mt-0" [(ngModel)]="searchKeyword" (ngModelChange)="searchKeywordChange($event)"
+        placeholder="Name Or Email" />
+    </div>
+  </div>
+  <div class="cg-input-group search-field">
+    <label>Phone Number</label>
+    <div class="group">
+      <input type="number" class="cg mt-0" [(ngModel)]="searchphone" (ngModelChange)="searchphoneChange($event)"
+        placeholder="Phone Number" />
+    </div>
+  </div>
+  <div class="cg-input-group search-field">
+    <label>State</label>
+    <div class="group">
+      <select class="cg mt-0" [(ngModel)]="searchStateId" (ngModelChange)="searchStateIdChange($event)">
+        <option value="">Select State</option>
+        <option *ngFor="let state of stateList" [value]="state.id">{{ state.name }}</option>
+      </select>
+    </div>
+  </div>
+  <div class="cg-input-group search-field">
+    <label>City</label>
+    <div class="group">
+      <input type="text" class="cg mt-0" [(ngModel)]="searchCity" (ngModelChange)="searchCityChange($event)"
+        placeholder="City" />
+    </div>
+  </div>
+  <div class="cg-input-group search-field">
+    <label>Zip Code</label>
+    <div class="group">
+      <input type="text" class="cg mt-0" [(ngModel)]="searchZip" (ngModelChange)="searchZipChange($event)"
+        placeholder="Zip Code" />
+    </div>
+  </div>
+  <div class="post ">
+    <button [disabled]="waiting.search" [ngClass]="waiting.search ? 'in-progress' : ''" type="button"
+      class="cg secondary search-field" (click)="filters.page = 1; search()">
+      Search
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</div>
+
+<div class="box">
+  <div class="table-responsive">
+    <table class="cg primary">
+      <thead class="sticky">
+        <tr>
+          <th style="width: 30%">Member Detail</th>
+          <th class="text-center" style="width: 20%">
+            Registration Date & Time
+          </th>
+          <th class="text-center" style="width: 20%">Subscription</th>
+          <th class="text-center" style="width: 10%">Status</th>
+          <th class="text-center" style="width: 20%">Actions</th>
+        </tr>
+      </thead>
+      <tbody *ngIf="dataStatus === 'fetching'" [appSkeletonTabelLoader]="loaderOptions"></tbody>
+
+      <tbody *ngIf="membersList.length > 0 && dataStatus === 'done'">
+        <tr *ngFor="let d of membersList; let i = index">
+          <td>
+            <strong>Name:</strong>
+            {{ (d.firstName ? d.firstName + ' ' : '') + (d.lastName ? d.lastName : '') || "--" }}<br />
+            <strong>Email:</strong>
+            {{ d.email ? d.email : "--" }}<br />
+            <strong>State:</strong>
+            {{ d.state.name ? d.state.name : "--" }}<br />
+            <strong>City:</strong>
+            {{ d?.city ? d?.city : "--" }}<br />
+            <strong>Zip Code:</strong>
+            {{ d.zip ? d.zip : "--" }}<br />
+            <strong>Phone:</strong>
+            {{ d.phone ? d.phone : "--" }}
+            <br />
+          </td>
+          <td class="text-center">
+            {{ d.created_at | df }}, {{ d.created_at | time }}
+          </td>
+          <td class="text-center">
+            {{ d.subscription?.plan ? d.subscription?.plan?.title : "--" }}
+          </td>
+          <td class="text-center">
+            <div *ngIf="d.status === 'Inactive'" class="cg-badge warning">
+              Inactive
+            </div>
+            <div *ngIf="d.status === 'Active'" class="cg-badge success">
+              Active
+            </div>
+          </td>
+          <td>
+            <div class="buttons-container d-flex justify-content-center align-items-center">
+              <div class="cg-button-group">
+                <button class="cg post secondary" routerLink="/admin/members/detail" [queryParams]="{
+                    id: d.id,
+                    name: d.firstName
+                  }" *ngIf="api.checkPermissions(['member-user-detail'])">
+                  Detail
+                </button>
+                <label>
+                  <div class="icon secondary post">
+                    <i class="fas fa-chevron-down"></i>
+                  </div>
+                  <input type="checkbox" />
+                  <div class="button-menu secondary">
+                    <ul>
+                      <li class="text-center" *ngIf="api.checkPermissions(['member-list'])"
+                        routerLink="subscription/list" [queryParams]="{
+                        id: d.id,
+                      }">
+                        Subscriptions
+                      </li>
+                      <li class="text-center" (click)="
+                          statusConfirmingModal(
+                            d.status === 'Active'
+                              ? changeStatusDeactive
+                              : changeStatusActive,
+                            d.id,
+                            i
+                          )
+                        " *ngIf="
+                          api.checkPermissions(
+                            d.status === 'Active'
+                              ? ['activate-member-user']
+                              : ['deactivate-member-user']
+                          )
+                        ">
+                        {{ d.status === "Active" ? "Deactivate" : "Activate" }}
+                      </li>
+                      <li class="text-center" (click)="confirmDelModal(confirmDel, i)"
+                        *ngIf="api.checkPermissions(['delete-member-user'])">
+                        <i class="fa fa-trash"></i>
+                      </li>
+                    </ul>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+      <tbody *ngIf="dataStatus === 'done' && membersList.length === 0">
+        <tr>
+          <td colspan="4">
+            <app-no-data-found></app-no-data-found>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<app-ipagination [pagination]="pagination" [activePage]="filters.page" (pageChangeEvent)="setPagination($event)"
+  *ngIf="dataStatus === 'done'"></app-ipagination>
+
+<ng-template #confirmDel>
+  <div class="modal-body text-center">
+    <p>Are you sure that you want to delete User?</p>
+    <button [disabled]="waiting.save" [ngClass]="{ 'in-progress': waiting.save }" type="button" class="cg primary mx-2"
+      (click)="delete()">
+      Yes
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <button type="button" class="cg warning" (click)="modalRef.hide()">
+      No
+    </button>
+  </div>
+</ng-template>
+<ng-template #changeStatusActive>
+  <div class="modal-body text-center">
+    <h2 class="primary">Confirmation</h2>
+    <p>Are you sure that you want change the status to Active?</p>
+    <button type="button" class="cg primary mx-2" (click)="changeStatusToActive()"
+      [disabled]="waiting.userStatus[this.selectedIndex]"
+      [ngClass]="waiting.userStatus[this.selectedIndex] ? 'in-progress' : ''">
+      <div class="loading-dots">
+        Yes <span></span><span></span><span></span>
+      </div>
+    </button>
+    <button type="button" class="cg warning" (click)="modalRef.hide()">
+      No
+    </button>
+  </div>
+</ng-template>
+<ng-template #changeStatusDeactive>
+  <div class="modal-body text-center">
+    <h2 class="primary">Confirmation</h2>
+    <p>Are you sure that you want change the status to Deactivate?</p>
+    <button type="button" class="cg primary mx-2" (click)="changeStatusToInactive()"
+      [disabled]="waiting.userStatus[this.selectedIndex]"
+      [ngClass]="waiting.userStatus[this.selectedIndex] ? 'in-progress' : ''">
+      <div class="loading-dots">
+        Yes <span></span><span></span><span></span>
+      </div>
+    </button>
+    <button type="button" class="cg warning btn-mr" (click)="modalRef.hide()">
+      No
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #subscriptionDeatilModal>
+  <div class="modal-body">
+    <main role="main" class="main">
+      <section class="detail">
+        <div class="container">
+          <div class="row">
+            <h1>Subscription</h1>
+            <div class="row mb-4">
+              <div class="row" *ngIf="subscriptions">
+                <div class="col-lg-6 col-6 mb-4">
+                  <h2>Subscription Date</h2>
+                  <p>
+                    {{ subscriptions.created_at | date : "dd/MM/yyyy, h:mm a" }}
+                  </p>
+                </div>
+
+                <div class="col-lg-6 col-6 mb-4">
+                  <h2>Name</h2>
+                  <p>
+                    {{ subscriptions.plan ? subscriptions.plan.title : "--" }}
+                  </p>
+                </div>
+
+                <div class="col-lg-6 col-6 mb-4">
+                  <h2>Price</h2>
+                  <p>
+                    ${{ subscriptions.plan ? subscriptions.plan.price : "--" }}
+                  </p>
+                </div>
+                <div class="col-lg-6 col-6 mb-4">
+                  <h2>Start Date</h2>
+                  <p>
+                    {{
+                    subscriptions
+                    ? (subscriptions.startDate | date : "dd/MM/yyy, h:mm a")
+                    : "--"
+                    }}
+                  </p>
+                </div>
+                <div class="col-lg-6 col-6 mb-4">
+                  <h2>End Date</h2>
+                  <p>
+                    {{
+                    subscriptions
+                    ? (subscriptions.endDate | date : "dd/MM/yyy, h:mm a")
+                    : "--"
+                    }}
+                  </p>
+                </div>
+                <div class="col-12 mb-4">
+                  <h2>Description</h2>
+
+                  <p>
+                    {{
+                    subscriptions.plan ? subscriptions.plan.description : "--"
+                    }}
+                  </p>
+                </div>
+                <!-- <div class="col-lg-6 col-6 mb-4">
+                  <h2>Duration</h2>
+
+                  <p>{{subscriptions.plan ? subscriptions.plan.description :0}} Days</p>
+                </div> -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <button type="button" class="cg warning" (click)="modalRef.hide()">
+        Cancel
+      </button>
+    </main>
+    <ng-template #loader>
+      <app-component-loader></app-component-loader>
+    </ng-template>
+  </div>
+</ng-template>

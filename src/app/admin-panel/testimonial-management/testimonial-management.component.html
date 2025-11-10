@@ -1,0 +1,154 @@
+<h1 class="title">Testimonials</h1>
+<app-breadcrums [data]="breadCrum"></app-breadcrums>
+<div class="box" style="padding: 5px 15px" *ngIf="dataStatus == 'done'; else loader">
+  <h2>{{ title }} Testimonial</h2>
+  <div class="box-container">
+    <form [formGroup]="dataForm" (ngSubmit)="save(f)" #f="ngForm">
+      <div class="row">
+        <div class="col-md-6">
+          <label class="mb-0">Name<span class="mendatory">*</span></label>
+          <input formControlName="name" class="cg mt-0" placeholder="Enter Name "
+            [ngClass]="{ 'form-submitted': f.submitted }">
+          <div *ngIf="ui.checkErrors(g.name, f)" class="errors">
+            <p>Name is required</p>
+          </div>
+          <div class="col-md-12">
+            <label class="mb-0">Description<span class="mendatory">*</span></label>
+            <textarea formControlName="description" cols="20" rows="9" class="cg mt-0" placeholder="Enter Description "
+              [ngClass]="{ 'form-submitted': f.submitted }"></textarea>
+            <div *ngIf="ui.checkErrors(g.description, f)" class="errors">
+              <p>Description is required</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-2">
+          <label class="mb-0">Rating<span class="mendatory">*</span></label>
+          <input type="number" formControlName="rating" min="0" max="5" class="cg mt-0" placeholder="Enter Rating "
+            [ngClass]="{ 'form-submitted': f.submitted }">
+          <div *ngIf="ui.checkErrors(g.rating, f)" class="errors">
+            <p *ngIf="g.rating.errors.required">Rating is required</p>
+            <p *ngIf="g.rating.errors.min">Rating must be at least 0</p>
+            <p *ngIf="g.rating.errors.max">Rating cannot be more than 5</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="photo_upload">
+            <label>
+              <input type="file" id="thubnail-file" (change)="openThumbnailModal($event, thumbnailModal)" />
+              <div class="upload_photo" (click)="browseThumbnailImage()">
+                <label class="custom-file-upload" *ngIf="thumbnailImage === ''">
+                  <img [defaultImage]="spinnerSVG" [lazyLoad]="ds.downloadLogo(id)" alt="Image Not Found"
+                    border-radius="10%" />
+                </label>
+                <img class="thumbnail-image" *ngIf="thumbnailImage !== ''" [src]="thumbnailImage" border-radius="10%" />
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+
+      </div>
+
+      <!-- <div class="row">
+        <div class="col-md-4">
+          <label class="mb-0">Description 2<span class="mendatory">*</span></label>
+          <textarea formControlName="descriptionTwo" cols="20" rows="9" class="cg mt-0" placeholder="Enter Description 2"
+            [ngClass]="{ 'form-submitted': f.submitted }"></textarea>
+          <div *ngIf="ui.checkErrors(g.descriptionTwo, f)" class="errors">
+            <p>Description is required</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <label class="mb-0">Rating 2<span class="mendatory">*</span></label>
+          <input type="number" formControlName="ratingTwo" min="1" max="5" class="cg mt-0" placeholder="Enter Rating 1" [ngClass]="{ 'form-submitted': f.submitted }">
+          <div *ngIf="g.ratingTwo.errors && (g.ratingTwo.dirty || g.ratingTwo.touched)" class="errors">
+            <p *ngIf="g.ratingTwo.errors.required">Rating is required</p>
+            <p *ngIf="g.ratingTwo.errors.min">Rating must be at least 1</p>
+            <p *ngIf="g.ratingTwo.errors.max">Rating cannot be more than 5</p>
+          </div>
+        </div>   
+        <div class="col-md-4">
+          <div class="photo_upload">
+            <label>
+              <input type="file" id="thumbnail-file-image2"  (change)="selectedType='image2';openThumbnailModal($event, thumbnailModal)" />
+              <div class="upload_photo" (click)="browseThumbnailImage('image2')">
+                <label class="custom-file-upload" *ngIf="image2 === ''">
+                  <img [defaultImage]="spinnerSVG" [lazyLoad]="ds.downloadLogo(selectedTestimonial.id)"
+                    alt="Image Not Found" border-radius="10%" />
+                </label>
+                <img class="thumbnail-image" *ngIf="image2 !== ''" [src]="image2" border-radius="10%" />
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+      
+      <div class="row">
+        <div class="col-md-4">
+          <label class="mb-0">Description 3<span class="mendatory">*</span></label>
+          <textarea formControlName="descriptionThree" cols="20" rows="9" class="cg mt-0" placeholder="Enter Description 3"
+            [ngClass]="{ 'form-submitted': f.submitted }"></textarea>
+          <div *ngIf="ui.checkErrors(g.descriptionThree, f)" class="errors">
+            <p>Description is required</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <label class="mb-0">Rating 3<span class="mendatory">*</span></label>
+          <input type="number" formControlName="ratingThree" min="1" max="5" class="cg mt-0" placeholder="Enter Rating 1" [ngClass]="{ 'form-submitted': f.submitted }">
+          <div *ngIf="g.ratingThree.errors && (g.ratingThree.dirty || g.ratingThree.touched)" class="errors">
+            <p *ngIf="g.ratingThree.errors.required">Rating is required</p>
+            <p *ngIf="g.ratingThree.errors.min">Rating must be at least 1</p>
+            <p *ngIf="g.ratingThree.errors.max">Rating cannot be more than 5</p>
+          </div>
+        </div>  
+        <div class="col-md-4">
+          <div class="photo_upload">
+            <label>
+              <input type="file" id="thumbnail-file-image3" 
+              (change)="selectedType='image3';openThumbnailModal($event, thumbnailModal)" />
+              <div class="upload_photo" (click)="browseThumbnailImage('image3')">
+                <label class="custom-file-upload" *ngIf="image3 === ''">
+                  <img [defaultImage]="spinnerSVG" [lazyLoad]="ds.downloadLogo(selectedTestimonial.id)"
+                    alt="Image Not Found" border-radius="10%" />
+                </label>
+                <img class="thumbnail-image" *ngIf="image3 !== ''" [src]="image3" border-radius="10%" />
+              </div>
+            </label>
+          </div>
+        </div>     -->
+      <!-- </div> -->
+
+      <div class="row">
+        <div class="col-12 d-flex justify-content-end align-items-end" style="gap: 10px;">
+          <button class="warning cg mb-2" type="button" *ngIf="currentIndex > 0" (click)="moveBack()">
+            Back
+          </button>
+          <button class="primary cg mb-2" type="submit" [disabled]="saveLoading"
+            [ngClass]="saveLoading ? 'in-progress' : ''"> {{ currentIndex < 2 ? 'Save And Next' : 'Save' }}<span>
+              </span><span></span><span></span></button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+<ng-template #thumbnailModal>
+  <div class="modal-header">
+    <h5 class="modal-title">Choose Image</h5>
+  </div>
+
+  <div class="modal-body">
+    <image-cropper [imageChangedEvent]="thmbnailChangedEvent" [maintainAspectRatio]="true" [aspectRatio]="1 / 1"
+      (imageCropped)="croppedThumbnail = $event.blob"> </image-cropper>
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="cg primary btn-mr" (click)="cropComplete()">Save</button>
+    <button type="button" class="cg warning" (click)="thumbnailModalRef.hide()">Cancel</button>
+  </div>
+</ng-template>
+<ng-template #loader>
+  <div class="loader">
+    <img src="/assets/images/rolling-main.svg" alt="spinner" />
+  </div>
+</ng-template>

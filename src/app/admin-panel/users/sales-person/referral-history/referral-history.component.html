@@ -1,0 +1,62 @@
+<h1 class="title">Referral Histroy</h1>
+<app-breadcrums [data]="breadCrum"></app-breadcrums>
+<div class="col-md-12 col-12">
+  <div class="row">
+    <div class="col-md-4">
+      <p><strong>Name:</strong> {{sellerDetail.firstName}} {{sellerDetail.lastName}}</p>
+    </div>
+    <div class="col-md-4">
+      <p><strong>Email:</strong> {{sellerDetail.email}}</p>
+    </div>
+    <div class="col-md-4">
+      <p><strong>Phone:</strong> {{sellerDetail.phone}}</p>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-4">
+      <p><strong>State:</strong> {{sellerDetail?.state?.name}}</p>
+      </div>
+    <div class="col-md-4">
+      <p><strong>City:</strong> {{sellerDetail?.city}}</p>
+      </div>
+      <div class="col-md-4">
+        <p><strong>Zip Code:</strong> {{sellerDetail.zip}}</p>
+        </div>
+      </div>
+</div>
+<div class="box">
+  <div class="table-responsive">
+    <table class="cg primary">
+      <thead class="sticky">
+        <tr>
+          <th>Date & Time</th>
+          <th class="text-center">Name</th>
+          <th class="text-center">Email</th>
+        </tr>
+      </thead>
+      <tbody *ngIf="dataStatus === 'fetching'" [appSkeletonTabelLoader]="loaderOptions"></tbody>
+
+      <tbody *ngIf="referralList.length > 0 && dataStatus === 'done'">
+        <tr *ngFor="let d of referralList; let i = index">
+          <td>{{ d.created_at ? [(d.created_at | df), (d.created_at | time)] : "--" }}</td>
+          <td class="amount text-center">
+            {{ d.firstName ? d.firstName : "--" }}
+          </td>
+          <td class="amount text-center">
+            {{ d.email ? d.email : "--" }}
+          </td>
+        </tr>
+      </tbody>
+      <tbody *ngIf="dataStatus === 'done' && referralList.length === 0">
+        <tr>
+          <td colspan="6">
+            <app-no-data-found></app-no-data-found>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<app-ipagination [pagination]="pagination" [activePage]="filters.page" (pageChangeEvent)="setPagination($event)"
+  *ngIf="dataStatus === 'done'"></app-ipagination>

@@ -1,0 +1,167 @@
+<h1 class="title">Bank Details</h1>
+<app-breadcrums [data]="breadCrum"></app-breadcrums>
+<div class="col-md-12 col-12">
+  <div class="row">
+    <div class="col-md-4">
+      <p><strong>Name:</strong> {{sellerDetail.firstName}} {{sellerDetail.lastName}}</p>
+    </div>
+    <div class="col-md-4">
+      <p><strong>Email:</strong> {{sellerDetail.email}}</p>
+    </div>
+    <div class="col-md-4">
+      <p><strong>Phone:</strong> {{sellerDetail.phone}}</p>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-4">
+      <p><strong>State:</strong> {{sellerDetail?.state?.name}}</p>
+      </div>
+    <div class="col-md-4">
+      <p><strong>City:</strong> {{sellerDetail?.city}}</p>
+      </div>
+      <div class="col-md-4">
+        <p><strong>Zip Code:</strong> {{sellerDetail.zip}}</p>
+        </div>
+      </div>
+</div>
+<div class="d-flex justify-content-start align-items-end">
+    <!-- <div class="cg-input-group search-field">
+      <label>Name or Email</label>
+      <div class="group">
+        <input type="text" class="cg mt-0" [(ngModel)]="searchKeyword" (ngModelChange)="searchKeywordChange($event)"
+          placeholder="Name Or Email" />
+      </div>
+    </div> -->
+    <!-- <div class="post ">
+      <button [disabled]="waiting.search" [ngClass]="waiting.search ? 'in-progress' : ''" type="button"
+        class="cg secondary search-field" (click)="filters.page = 1; search()">
+        Search
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div> -->
+  </div>
+  
+<div class="box">
+  <div class="table-responsive">
+    <table class="cg primary">
+      <thead class="sticky">
+        <tr>
+          <!-- <th class="text-center" style="width: 20%">Name</th> -->
+          <th class="text-center" style="width: 20%">Account Title</th>
+          <!-- <th class="text-center" style="width: 10%">Email</th> -->
+          <th class="text-center" style="width: 20%">Account Number</th>
+          <!-- <th class="text-center" style="width: 20%">Stripe Account Id</th>
+          <th class="text-center" style="width: 20%">Stripe Customer Id</th> -->
+          <th class="text-center" style="width: 20%">Action</th>
+        </tr>
+      </thead>
+      <tbody *ngIf="dataStatus === 'fetching'" [appSkeletonTabelLoader]="loaderOptions"></tbody>
+
+      <tbody *ngIf="bankDetailList.length > 0 && dataStatus === 'done'">
+        <tr *ngFor="let d of bankDetailList; let i = index">
+          <!-- <td class="text-center">
+            {{ (d.firstName ? d.firstName + ' ' : '') + (d.lastName ? d.lastName : '') || "--" }}
+          </td> -->
+          <td class="text-center">
+         {{d.accountTitle}}
+          </td>
+          <!-- <td class="text-center">
+            {{d.email}}
+          </td> -->
+          <td class="text-center">
+            {{d.accountNo}}
+          </td>
+          <!-- <td class="text-center">
+            {{d.stripeAccountId}}
+          </td>
+          <td class="text-center">
+            {{d.stripeCustomerId }}
+          </td> -->
+          <td>
+            <div class="buttons-container d-flex justify-content-center align-items-center">
+              <div class="cg-button-group">
+                <button class="cg secondary text-center"
+                (click)="detailModal(DetailModal, i)">
+                  Detail
+                </button>
+              </div>
+              </div>
+          </td>
+        </tr>
+      </tbody>
+      <tbody *ngIf="dataStatus === 'done' && bankDetailList.length === 0">
+        <tr>
+          <td colspan="3">
+            <app-no-data-found></app-no-data-found>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<app-ipagination [pagination]="pagination" [activePage]="filters.page" (pageChangeEvent)="setPagination($event)"
+  *ngIf="dataStatus === 'done'"></app-ipagination>
+<ng-template #DetailModal>
+  <div class="modal-body">
+    <main role="main" class="main">
+      <section class="detail">
+        <div class="container">
+          <div class="row">
+            <h1>Details</h1>
+            <div class="row mb-4">
+              <div class="row" *ngIf="detail">
+                <div class="col-lg-6 col-6 mb-4">
+                  <h2>Account Title</h2>
+                  <p>
+                  {{detail.accountTitle}}
+                  </p>
+                </div>
+
+                <!-- <div class="col-lg-6 col-6 mb-4">
+                  <h2>Name</h2>
+                  <p>
+                    {{ (detail.firstName ? detail.firstName + ' ' : '') + (detail.lastName ? detail.lastName : '') || "--" }}
+                  </p>
+                </div> -->
+                <!-- <div class="col-lg-6 col-6 mb-4">
+                  <h2>Email</h2>
+                
+                  <p>
+                    {{detail.email}}
+                  </p>
+                </div>
+                <div class="col-lg-6 col-6 mb-4">
+                  <h2>Stripe Account Id</h2>
+                  <p>
+                   {{detail.stripeAccountId}}
+                  </p>
+                </div> -->
+                <!-- <div class="col-lg-6 col-6 mb-4">
+                  <h2>Stripe Customer Id</h2>
+                  <p>
+                   {{detail.stripeCustomerId}}
+                  </p>
+                </div> -->
+                <div class="col-lg-6 col-6 mb-4">
+                  <h2>Description</h2>
+                  <p>
+                   {{detail.description}}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <button type="button" class="cg warning" (click)="modalRef.hide()">
+        Cancel
+      </button>
+    </main>
+    <ng-template #loader>
+      <app-component-loader></app-component-loader>
+    </ng-template>
+  </div>
+</ng-template>

@@ -1,0 +1,91 @@
+<app-steps-template [step]="'personal-info'"></app-steps-template>
+<div class="box">
+  <div class="row" *ngIf="dataStatus; else loader">
+    <form [formGroup]="userForm" (ngSubmit)="save(f)" #f="ngForm">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="cg-input-group">
+            <label>Name <span class="mendatory">*</span></label>
+            <input
+              formControlName="firstName"
+              class="cg mt-0"
+              placeholder="Name"
+              [ngClass]="{ 'form-submitted': f.submitted }"
+            />
+          </div>
+          <div *ngIf="ui.checkErrors(g['firstName'], f)" class="errors">
+            <p *ngIf="g['firstName'].errors?.['required']">Name is required</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="cg-input-group">
+            <label>Email<span class="mendatory">*</span></label>
+            <input
+              formControlName="email"
+              class="cg mt-0"
+              placeholder="Enter Email Address"
+              [ngClass]="{ 'form-submitted': f.submitted }"
+            />
+          </div>
+          <div *ngIf="ui.checkErrors(g['email'], f)" class="errors">
+            <p *ngIf="g['email'].errors?.['required']">Email is required</p>
+            <p *ngIf="g['email'].errors?.['email']">Email is incorrect</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="cg-input-group">
+            <label>Phone Number<span class="mendatory">*</span></label>
+            <input
+              type="number"
+              formControlName="phone"
+              class="cg mt-0"
+              placeholder="Enter Phone Number"
+              [ngClass]="{ 'form-submitted': f.submitted }"
+            />
+          </div>
+          <div *ngIf="ui.checkErrors(g['phone'], f)" class="errors">
+            <p *ngIf="g['phone'].errors?.['required']">
+              Phone Number is required
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-btn">
+        <div class="d-flex justify-content-end flex-wrap mb-2 mt-2">
+          <div class="button-group mb-2 ml-2">
+            <button
+              type="submit"
+              class="cg secondary lg"
+              [routerLink]="['/superadmin/users/list']"
+              routerLinkActive="router-link-active"
+            >
+              Back
+            </button>
+          </div>
+          <div class="button-group mb-2 btn-mr">
+            <button
+              type="submit"
+              class="cg post primary lg"
+              [disabled]="waiting.save"
+              [ngClass]="{ 'in-progress': waiting.save }"
+              (click)="save(f)"
+            >
+              Next <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <ng-template #loader>
+    <div class="details-container">
+      <img
+        src="assets/images/rolling-main.svg"
+        style="width: 70px; margin-top: 5%"
+      />
+    </div>
+  </ng-template>
+</div>

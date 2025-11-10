@@ -1,0 +1,16 @@
+.doc-navbar {
+    display: flex;
+}
+
+.doc-navbar .doc-link, .doc-navbar .pipe {
+    margin-right: 10px;
+    text-decoration: none;
+    color: var(--ap-primary);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.doc-navbar .doc-link:hover {
+    cursor: pointer;
+    color: var(--ap-secondary);
+}

@@ -1,0 +1,21 @@
+$primary-color : #193F54;
+$secondary-color : #164B84;
+$font-color : #6A6A6A;
+$dark-gray : #484848;
+$light-bg : #EEF8FF;
+
+*{
+    box-sizing: border-box;
+    margin: 0px;
+    padding: 0px;
+    font-family: 'Karla';
+}
+.main-body{
+    width: 100%;
+    margin-top: 40px;
+    .main-heading{
+        font-size: 32px;
+        color: $font-color;
+        font-weight: 600;
+    }
+}

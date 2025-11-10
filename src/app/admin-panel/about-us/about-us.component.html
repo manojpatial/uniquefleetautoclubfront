@@ -1,0 +1,90 @@
+<h1 class="title">About Us</h1>
+<app-breadcrums [data]="breadCrum"></app-breadcrums>
+<div class="box" style="padding: 5px 15px" *ngIf="dataStatus == 'done'; else loader">
+  <div class="box">
+    <form [formGroup]="dataForm" (ngSubmit)="save(f)" #f="ngForm">
+      <div class="buttons-container">
+      <button *ngIf="api.checkPermissions(['update-aboutus']) || api.checkPermissions(['add-aboutus'])"
+        class="primary cg ms-3 mt-2 mb-2" type="submit" [disabled]="saveLoading"
+        [ngClass]="saveLoading ? 'in-progress' : ''">Save <span></span><span></span><span></span></button>
+      </div>
+      <div class="row">
+        <div class="col-12">
+          <div class="cg-input-group">
+            <label>Top Content<span class="mendatory">*</span></label>
+            <textarea placeholder="Content..." class="cg" rows="5" formControlName="content"
+              [ngClass]="{ 'form-submitted': f.submitted }"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-6">
+          <div class="cg-input-group">
+            <label>Heading 1<span class="mendatory">*</span></label>
+            <input type="text" formControlName="headingOne" class="cg mt-0" placeholder="Enter Heading 1"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+          </div>
+          <div class="col-12">
+            <div class="cg-input-group">
+              <label>Description 1<span class="mendatory">*</span></label>
+              <textarea placeholder="Description 1..." class="cg" rows="5" formControlName="descriptionOne"
+                [ngClass]="{ 'form-submitted': f.submitted }"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="cg-input-group">
+            <label>Heading 2<span class="mendatory">*</span></label>
+            <input type="text" formControlName="headingTwo" class="cg mt-0" placeholder="Enter Heading 2"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+          </div>
+          <div class="col-12">
+            <div class="cg-input-group">
+              <label>Description 2<span class="mendatory">*</span></label>
+              <textarea placeholder="Description 2..." class="cg" rows="5" formControlName="descriptionTwo"
+                [ngClass]="{ 'form-submitted': f.submitted }"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-6">
+          <div class="cg-input-group">
+            <label>Heading 3<span class="mendatory">*</span></label>
+            <input type="text" formControlName="headingThree" class="cg mt-0" placeholder="Enter Heading 3"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+          </div>
+          <div class="col-12">
+            <div class="cg-input-group">
+              <label>Description 3<span class="mendatory">*</span></label>
+              <textarea placeholder="Description 3..." class="cg" rows="5" formControlName="descriptionThree"
+                [ngClass]="{ 'form-submitted': f.submitted }"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="cg-input-group">
+            <label>Heading 4<span class="mendatory">*</span></label>
+            <input type="text" formControlName="headingFour" class="cg mt-0" placeholder="Enter Heading 4"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+          </div>
+          <div class="col-12">
+            <div class="cg-input-group">
+              <label>Description 4<span class="mendatory">*</span></label>
+              <textarea placeholder="Description 4..." class="cg" rows="5" formControlName="descriptionFour"
+                [ngClass]="{ 'form-submitted': f.submitted }"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<ng-template #loader>
+  <div class="loader">
+    <img src="/assets/images/rolling-main.svg" alt="spinner" />
+  </div>
+</ng-template>

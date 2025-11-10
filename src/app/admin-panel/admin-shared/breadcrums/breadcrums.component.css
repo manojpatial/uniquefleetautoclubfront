@@ -1,0 +1,27 @@
+ul.breadcrumb {
+    padding: 2px 10px;
+    list-style: none;
+    background: #ebebeb;
+    border-radius: 4px;
+    margin: 5px 0px;
+}
+ul.breadcrumb li {
+    display: inline;
+    color: black;
+}
+ul.breadcrumb li + li:before {
+    padding: 8px;
+    color: black;
+    font-size: 13px;
+    content: "/\00a0";
+}
+ul.breadcrumb li a {
+    font-size: 13px;
+    color: var(--ap-primary);
+    text-decoration: none;
+}
+ul.breadcrumb li a:hover {
+    color: #484848;
+    font-weight: bold;
+    /* text-decoration: underline; */
+}

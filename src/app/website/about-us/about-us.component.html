@@ -1,0 +1,55 @@
+<div class="main-body">
+    <div class="top-heading">
+        <div class="main-heading">About Us</div>
+        <div *ngIf="dataStatus == 'done'; else loader">
+            <div class="sub-heading">{{aboutUsList.content}}
+            <div class="about-wrapper">
+                <div class="about">
+                    <div class="count-wrapper">
+                        1
+                    </div>
+                    <div class="heading">{{aboutUsList.headingOne}}
+                    </div>
+                    <div class="text">
+                         {{aboutUsList.descriptionOne}}
+                    </div>
+                </div>
+                <div class="about">
+                    <div class="count-wrapper">
+                        2
+                    </div>
+                    <div class="heading">{{aboutUsList.headingTwo}}
+                    </div>
+                    <div class="text">
+                        {{aboutUsList.descriptionTwo}}
+                    </div>
+                </div>
+                <div class="about">
+                    <div class="count-wrapper">
+                        3
+                    </div>
+                    <div class="heading">{{aboutUsList.headingThree}}
+                    </div>
+                    <div class="text">
+                        {{aboutUsList.descriptionThree}}
+                    </div>
+                </div>
+                <div class="about">
+                    <div class="count-wrapper">
+                        4
+                    </div>
+                    <div class="heading">{{aboutUsList.headingFour}}
+                    </div>
+                    <div class="text">
+                        {{aboutUsList.descriptionFour}}
+                </div>
+            </div>
+        </div>  
+        </div>  
+</div>
+<ng-template #loader>
+    <div class="loader">
+      <app-component-loader></app-component-loader>
+    </div>
+    
+  </ng-template>

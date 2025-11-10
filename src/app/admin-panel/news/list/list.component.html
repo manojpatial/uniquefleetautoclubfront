@@ -1,0 +1,133 @@
+<h1 class="title">News</h1>
+<app-breadcrums [data]="breadCrum"></app-breadcrums>
+<div class="d-flex justify-content-end align-items-end">
+  <div class="cg-input-group">
+    <button class="cg primary" [disabled]="dataStatus == 'fetching'" routerLink="/admin/news/add" [queryParams]="{ id: -1 }"
+    *ngIf="api.checkPermissions(['add-news'])"
+     >
+      Add New
+    </button>
+  </div>
+</div>
+<div class="box">
+  <div class="table-responsive">
+    <table class="cg primary">
+      <thead class="sticky">
+        <tr>
+          <th style="width: 20%">Title</th>
+          <th class="text-center" style="width: 40%">Description</th>
+          <th class="text-center">Pinned</th>
+          <th class="text-center" style="width: 10%">Status</th>
+          <th class="text-center" style="width: 20%">Actions</th>
+        </tr>
+      </thead>
+      <tbody *ngIf="dataStatus === 'fetching'" [appSkeletonTabelLoader]="loaderOptions"></tbody>
+
+      <tbody *ngIf="newsList.length > 0 && dataStatus === 'done'">
+        <tr *ngFor="let d of newsList; let i = index">
+          <td>
+            {{ d.title? d.title: '--' }}
+          </td>
+          <td class="d-flex justify-content-center align-items-center">
+            <app-read-more *ngIf="d.description !== null" [text]="d.description" [maxLength]="50"></app-read-more>
+          </td>
+          <td class="text-center">
+            <div *ngIf="d.pinned == '1'" class="cg-badge secondary">
+              True
+            </div>
+            <div *ngIf="d.pinned == '0'" class="cg-badge info">
+              False
+            </div>
+          </td>
+          <td class="text-center">
+            <div *ngIf="d.status === 'Inactive'" class="cg-badge warning">
+              Inactive
+            </div>
+            <div *ngIf="d.status === 'Active'" class="cg-badge success">
+              Active
+            </div>
+          </td>
+          <td class="text-center">
+            <button class="cg primary sm m-1" type="button" routerLink="/admin/news/edit" [queryParams]="{ id: d.id }"
+            *ngIf="api.checkPermissions(['update-news'])">
+              
+              
+              <i class="fa fa-edit"></i>
+            </button>
+            <button style="width: 65px"
+            *ngIf="d.status === 'Active' && api.checkPermissions(['deactivate-news'])" type="button"
+              (click)="statusConfirmingModal(changeStatusInactive, d.id, i, 'Inactive')"
+              class="sm cg btn-mr m-1 warning m-1">Deactivate</button>
+            <button style="width: 65px"
+            *ngIf="d.status === 'Inactive' && api.checkPermissions(['activate-news'])" type="button"
+              (click)="statusConfirmingModal(changeStatusActive, d.id, i, 'Active')"
+              class="sm cg btn-mr success m-1">Activate</button>
+            <button class="cg danger sm m-1" type="button" (click)="confirmDelModal(confirmDel, i)"
+            *ngIf="api.checkPermissions(['delete-news'])"
+            >
+              <i class="fa fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+      <tbody *ngIf="dataStatus === 'done' && newsList.length === 0">
+        <tr>
+          <td colspan="5">
+            <app-no-data-found></app-no-data-found>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<app-ipagination [pagination]="pagination" [activePage]="filters.page" (pageChangeEvent)="setPagination($event)"
+  *ngIf="dataStatus === 'done'"></app-ipagination>
+<ng-template #confirmDel>
+  <div class="modal-body text-center">
+    <p>Are you sure that you want to delete News?</p>
+    <button [disabled]="waiting.save" [ngClass]="{ 'in-progress': waiting.save }" type="button" class="cg primary mx-1"
+      (click)="delete()">
+      Yes
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <button type="button" class="cg warning" (click)="modalRef.hide()">
+      No
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #changeStatusActive>
+  <div class="modal-body text-center">
+    <h2 class="primary">Confirmation</h2>
+    <p>Are you sure that you want change the status to Active?</p>
+    <button type="button" class="cg primary mx-1" (click)="changeStatusToActive()"
+      [disabled]="waiting.userStatus[this.selectedIndex]"
+      [ngClass]="waiting.userStatus[this.selectedIndex] ? 'in-progress' : ''">
+      <div class="loading-dots">
+        Yes <span></span><span></span><span></span>
+      </div>
+    </button>
+    <button type="button" class="cg warning" (click)="modalRef.hide()">
+      No
+    </button>
+  </div>
+</ng-template>
+<ng-template #changeStatusInactive>
+  <div class="modal-body text-center">
+    <h2 class="primary">Confirmation</h2>
+    <p>Are you sure that you want change the status to Inactivate?</p>
+    <button type="button" class="cg primary mx-1" (click)="changeStatusToInactive()"
+      [disabled]="waiting.userStatus[this.selectedIndex]"
+      [ngClass]="waiting.userStatus[this.selectedIndex] ? 'in-progress' : ''">
+      <div class="loading-dots">
+        Yes <span></span><span></span><span></span>
+      </div>
+    </button>
+    <button type="button" class="cg warning btn-mr" (click)="modalRef.hide()">
+      No
+    </button>
+  </div>
+</ng-template>

@@ -1,0 +1,11 @@
+$styles: "primary", "secondary", "success", "info", "danger", "warning";
+$sizes: "lg", "md", "sm", "xs";
+
+
+@function rgbaColor($color, $alpha) {
+    @return rgba(var(--ap-#{$color}-red), var(--ap-#{$color}-green), var(--ap-#{$color}-blue), $alpha);
+}
+
+.back-office-panel {
+    $abc: 50px;
+}

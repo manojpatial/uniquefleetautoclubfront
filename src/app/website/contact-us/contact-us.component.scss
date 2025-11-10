@@ -1,0 +1,244 @@
+$secondary-bg-color: #cbe5f7;
+$description-text-color: #6a6a6a;
+$hedaing-text-color: #4c4c4c;
+$primary-color: #193f54;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Karla";
+}
+.main-body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100%;
+  background-image: url('/assets/images/car-work.jpg');
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.5;
+  z-index: -1;
+}
+.main-body {
+  .getin-touch {
+    width: 100%;
+    position: relative;
+    margin-top: 3rem;
+
+    .contact-heading {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 42.08px;
+      text-align: center;
+      color: $hedaing-text-color;
+    }
+    .contact-description {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 18.7px;
+      text-align: center;
+      color: $description-text-color;
+    }
+  }
+  .contact-form {
+    // background-color: $secondary-bg-color;
+    min-height: 540px;
+    width: 100%;
+    border-radius: 16px;
+    margin-top: 5rem;
+    padding: 3rem;
+
+    .contact-form-heading {
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 46.76px;
+      text-align: left;
+      color: $hedaing-text-color;
+    }
+    .contact-form-description {
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 23.38px;
+      text-align: left;
+      color: $hedaing-text-color;
+    }
+  }
+}
+
+.input-group {
+  width: 100%;
+  .main-input {
+    width: 100%;
+    position: relative;
+    input {
+      width: 100%;
+      height: 63px;
+      border: 1px solid #e5e5e5;
+      outline: none;
+      background: #ffffff;
+      padding: 0px 24px;
+      border-radius: 8px;
+      font-size: 18px;
+      color: $primary-color;
+      margin-bottom: 5px;
+      &:focus {
+        border-color: $primary-color;
+
+        color: $primary-color;
+      }
+    }
+
+    textarea {
+      width: 100%;
+      height: 240px;
+      border: 1px solid #e5e5e5;
+      outline: none;
+      background: #ffffff;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-size: 18px;
+      color: $primary-color;
+      margin-top: 2rem;
+      &:focus {
+        border-color: $primary-color;
+
+        color: $primary-color;
+      }
+    }
+  }
+}
+.input-err {
+  .main-input {
+    input {
+      border-color: red;
+    }
+    .label {
+      color: red;
+    }
+  }
+  .error {
+    padding: 5px 0px;
+    p {
+      color: red;
+      padding-left: 5px;
+    }
+  }
+}
+
+button {
+  background-color: $primary-color;
+  color: #ffffff;
+
+  padding: 10px 40px;
+  outline: nono;
+  border-radius: 10px;
+  border: none;
+  transition: all 0.4s;
+}
+.btns{
+  height: 57px;
+}
+
+.button-group-bottom {
+  display: flex;
+  justify-content: end;
+}
+
+.button-group-bottom button,
+.button-group-right button {
+
+  margin-right: 5px;
+}
+
+
+.button-group-bottom .save{
+  background: transparent;
+  color: $primary-color;
+  padding: 10px 40px;
+  border: 1px solid $primary-color !important;
+}
+
+
+.button-group-bottom .cancel  {
+  background: #193F54;
+  padding: 10px 40px;
+  color: #fff;
+}
+.modal-body {
+  padding: 20px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+ 
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 15px !important;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+.photo_upload {
+  padding: 20px 20px;
+  text-align: center;
+}
+.photo_upload h3 {
+  color: #fff;
+  font-size: 16px;
+  margin-bottom: 25px;
+  text-align: center;
+}
+.photo_upload input[type='file'] {
+  display: none;
+}
+.photo_upload label {
+  text-align: center;
+  border: 1px dashed #494e52;
+  border-radius: 10px;
+  height: 200px;
+  width: 200px;
+  position: relative;
+  cursor: pointer;
+}
+.photo_upload label img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 95%;
+  width: 95%;
+  border-radius: 5px;
+  transform: translate(-50%, -50%);
+}
+.photo_upload p {
+  font-size: 12px;
+  color: rgb(255 255 255 / 30%);
+}
+
+.thumbnail-image {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.thumbnail-modal{
+  margin-left: 22px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  font-size: 18px;
+}

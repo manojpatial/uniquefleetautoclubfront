@@ -1,0 +1,19 @@
+<div class="registration-container">
+  <div class="registration-box">
+    <h1 class="heading">{{ this.pageName }}</h1>
+    <div  *ngIf="content else loader"> 
+      <p
+      class="content-description mt-4"
+        style="text-transform: none"
+        [innerHTML]="transformHtml(this.content)"
+      ></p>
+    </div>
+  </div>
+</div>
+<ng-template #loader>
+  <div class="loader">
+    <app-component-loader></app-component-loader>
+  </div>
+  
+</ng-template>
+

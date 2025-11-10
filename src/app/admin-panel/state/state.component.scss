@@ -1,0 +1,13 @@
+.table-responsive {
+    height: calc(100vh - 250px);
+  }
+  .img-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+  .img-wrapper img {
+    width: 90px;
+  }
+  

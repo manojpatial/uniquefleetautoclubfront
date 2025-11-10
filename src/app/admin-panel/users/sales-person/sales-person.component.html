@@ -1,0 +1,339 @@
+<h1 class="title">Sale Persons</h1>
+<app-breadcrums [data]="breadCrum"></app-breadcrums>
+<div class="d-flex justify-content-between align-items-end">
+  <div class="d-flex justify-content-start align-items-end">
+    <div class="cg-input-group search-field">
+      <label>Name Or Email</label>
+      <div class="group">
+        <input type="text" class="cg mt-0" [(ngModel)]="searchKeyword" (ngModelChange)="searchKeywordChange($event)"
+          placeholder="Name Or Email" />
+      </div>
+    </div>
+    <div class="cg-input-group search-field">
+      <label>Phone Number</label>
+      <div class="group">
+        <input type="number" class="cg mt-0" [(ngModel)]="searchphone" (ngModelChange)="searchphoneChange($event)"
+          placeholder="Phone Number" />
+      </div>
+    </div>
+    <div class="cg-input-group search-field">
+      <label>State</label>
+      <div class="group">
+        <select class="cg mt-0" [(ngModel)]="searchStateId" (ngModelChange)="searchStateIdChange($event)">
+          <option value="">Select State</option>
+          <option *ngFor="let state of stateList" [value]="state.id">{{ state.name }}</option>
+        </select>
+      </div>
+    </div>
+    <div class="cg-input-group search-field">
+      <label>City</label>
+      <div class="group">
+        <input type="text" class="cg mt-0" [(ngModel)]="searchCity" (ngModelChange)="searchCityChange($event)"
+          placeholder="City" />
+      </div>
+    </div>
+    <div class="cg-input-group search-field">
+      <label>Zip Code</label>
+      <div class="group">
+        <input type="text" class="cg mt-0" [(ngModel)]="searchZip" (ngModelChange)="searchZipChange($event)"
+          placeholder="Zip Code" />
+      </div>
+    </div>
+    <div class="post search-field">
+      <button [disabled]="waiting.search" [ngClass]="waiting.search ? 'in-progress' : ''" type="button"
+        class="cg secondary" (click)="filters.page = 1; search()">
+        Search
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+  <div>
+    <button class="cg primary" (click)="openModal(addNew)" *ngIf="api.checkPermissions(['add-seller-user'])">Add
+      New</button>
+  </div>
+</div>
+<div class="box">
+  <div class="table-responsive">
+    <table class="cg primary">
+      <thead class="sticky">
+        <tr>
+          <th style="width: 50%;">Seller Detail</th>
+          <th class="text-center" style="width: 20%;">Registration Date & Time</th>
+          <th class="text-center" style="width: 20%;">Status</th>
+          <th class="text-center" style="width: 15%;">Actions</th>
+        </tr>
+      </thead>
+      <tbody *ngIf="dataStatus === 'fetching'" [appSkeletonTabelLoader]="loaderOptions"></tbody>
+
+      <tbody *ngIf="sellersList.length > 0 && dataStatus === 'done'">
+        <tr *ngFor="let d of sellersList; let i = index">
+          <td>
+            <strong>Name:</strong>
+            {{ (d.firstName ? d.firstName + ' ' : '') + (d.lastName ? d.lastName : '') || "--" }}<br />
+            <strong>Email:</strong>
+            {{ d.email ? d.email : "--" }}<br />
+            <strong>State:</strong>
+            {{ d.state?.name ? d.state.name : "--" }}<br />
+            <strong>City:</strong>
+            {{ d?.city ? d?.city : "--" }}<br />
+            <strong>Zip Code:</strong>
+            {{ d.zip ? d.zip : "--" }}<br />
+            <strong>Phone:</strong>
+            {{ d.phone ? d.phone : "--" }}
+            <br />
+          </td>
+          <td class="text-center">
+            {{ d.created_at | df}}, {{ d.created_at | time}}
+          </td>
+
+          <td class="text-center">
+            <div *ngIf="d.status === 'Inactive'" class="cg-badge warning">
+              Inactive
+            </div>
+            <div *ngIf="d.status === 'Active'" class="cg-badge success">
+              Active
+            </div>
+          </td>
+          <td>
+            <div class="buttons-container d-flex justify-content-center align-items-center">
+              <div class="cg-button-group">
+                <button class="cg post secondary" routerLink="/admin/sale-persons/detail" [queryParams]="{
+                    id: d.id,
+                    name: d.firstName
+                  }" *ngIf="api.checkPermissions( ['seller-user-detail'] )">
+                  Detail
+                </button>
+                <label>
+                  <div class="icon secondary post">
+                    <i class="fas fa-chevron-down"></i>
+                  </div>
+                  <input type="checkbox" />
+                  <div class="button-menu secondary">
+                    <ul>
+                      <li class="text-center" routerLink="/admin/sale-persons/bank-details" [queryParams]="{id: d.id}"
+                        *ngIf="api.checkPermissions(['bank-detail-list'])">
+                        Bank Details
+                      </li>
+                      <li class="text-center" routerLink="/admin/sale-persons/referral-history"
+                        [queryParams]="{id: d.id, name: d.firstName}"
+                        *ngIf="api.checkPermissions( ['seller-referral-history'] )">
+                        Referral History
+                      </li>
+                      <li class="text-center" routerLink="/admin/sale-persons/payment-history"
+                        [queryParams]="{id: d.id, name: d.firstName}"
+                        *ngIf="api.checkPermissions(['seller-payment-history'])">
+                        Payment History
+                      </li>
+                      <li class="text-center" routerLink="/admin/withdrawal-request/list"
+                        [queryParams]="{id: d.id, name: d.firstName}"
+                        *ngIf="api.checkPermissions(['withdrawal-requests-list'])">
+                        Withdrawal Requests
+                      </li>
+                      <li class="text-center"
+                        (click)="statusConfirmingModal(d.status === 'Active' ? changeStatusDeactive : changeStatusActive, d.id, i)"
+                        *ngIf="api.checkPermissions( d.status === 'Active' ? ['activate-seller-user'] : ['deactivate-seller-user'])">
+                        {{ d.status === 'Active' ? 'Deactivate' : 'Activate' }}
+                      </li>
+                      <li class="text-center" (click)="confirmDelModal(confirmDel, i)"
+                        *ngIf="api.checkPermissions( ['delete-seller-user'])">
+                        <i class="fa fa-trash"></i>
+                      </li>
+                    </ul>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+      <tbody *ngIf="dataStatus === 'done' && sellersList.length === 0">
+        <tr>
+          <td colspan="4">
+            <app-no-data-found></app-no-data-found>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<app-ipagination [pagination]="pagination" [activePage]="filters.page" (pageChangeEvent)="setPagination($event)"
+  *ngIf="dataStatus === 'done'"></app-ipagination>
+
+<ng-template #confirmDel>
+  <div class="modal-body text-center">
+    <p>Are you sure that you want to delete User?</p>
+    <button [disabled]="waiting.save" [ngClass]="{ 'in-progress': waiting.save }" type="button" class="cg primary mx-2"
+      (click)="delete()">
+      Yes
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <button type="button" class="cg warning" (click)="modalRef.hide()">
+      No
+    </button>
+  </div>
+</ng-template>
+<ng-template #changeStatusActive>
+  <div class="modal-body text-center">
+    <h2 class="primary">Confirmation</h2>
+    <p>Are you sure that you want change the status to Active?</p>
+    <button type="button" class="cg primary mx-2" (click)="changeStatusToActive()"
+      [disabled]="waiting.userStatus[this.selectedIndex]"
+      [ngClass]="waiting.userStatus[this.selectedIndex] ? 'in-progress' : ''">
+      <div class="loading-dots">
+        Yes <span></span><span></span><span></span>
+      </div>
+    </button>
+    <button type="button" class="cg warning" (click)="modalRef.hide()">
+      No
+    </button>
+  </div>
+</ng-template>
+<ng-template #changeStatusDeactive>
+  <div class="modal-body text-center">
+    <h2 class="primary">Confirmation</h2>
+    <p>Are you sure that you want change the status to Deactivate?</p>
+    <button type="button" class="cg primary mx-2" (click)="changeStatusToInactive()"
+      [disabled]="waiting.userStatus[this.selectedIndex]"
+      [ngClass]="waiting.userStatus[this.selectedIndex] ? 'in-progress' : ''">
+      <div class="loading-dots">
+        Yes <span></span><span></span><span></span>
+      </div>
+    </button>
+    <button type="button" class="cg warning" (click)="modalRef.hide()">
+      No
+    </button>
+  </div>
+</ng-template>
+<ng-template #addNew>
+  <div class="modal-body">
+    <h2 class="primary" style="margin-bottom: 20px;">Add New Seller</h2>
+    <form [formGroup]="dataForm" (ngSubmit)="submitForm(f)" #f="ngForm">
+      <div class="row" style="margin-bottom: 20px;">
+
+        <div class="col-md-6">
+          <div class="cg-input-group">
+            <label>First Name<span class="mendatory">*</span></label>
+            <input type="text" formControlName="firstName" class="cg mt-0" placeholder="Enter First Name"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+            <div *ngIf="ui.checkErrors(g['firstName'], f)" class="errors">
+              <p *ngIf="g['firstName'].errors?.['required']">
+                First Name is required
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="cg-input-group">
+            <label>Last Name<span class="mendatory">*</span></label>
+            <input type="text" formControlName="lastName" class="cg mt-0" placeholder="Enter Last Name"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+            <div *ngIf="ui.checkErrors(g['lastName'], f)" class="errors">
+              <p *ngIf="g['lastName'].errors?.['required']">
+                Last Name is required
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="cg-input-group">
+            <label>Email<span class="mendatory">*</span></label>
+            <input type="email" formControlName="email" class="cg mt-0" placeholder="Enter Email"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+            <div *ngIf="ui.checkErrors(g['email'], f)" class="errors">
+              <p *ngIf="g['email'].errors?.['required']">
+                Email is required
+              </p>
+              <p *ngIf="g['email'].errors?.['email']">
+                Invalid email
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="cg-input-group">
+            <label>Phone<span class="mendatory">*</span></label>
+            <input type="tel" formControlName="phone" class="cg mt-0" placeholder="Enter Phone"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+            <div *ngIf="ui.checkErrors(g['phone'], f)" class="errors">
+              <p *ngIf="g['phone'].errors?.['required']">
+                Phone is required
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="cg-input-group">
+            <label>State<span class="mendatory">*</span></label>
+            <select formControlName="stateId" class="cg mt-0">
+              <option value="null">Select State</option>
+              <option *ngFor="let state of stateList" [value]="state.id">{{ state.name }}</option>
+            </select>
+            <div *ngIf="ui.checkErrors(g['stateId'], f)" class="errors">
+              <p *ngIf="g['stateId'].errors?.['required']">
+                State is required
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="cg-input-group">
+            <label>City<span class="mendatory">*</span></label>
+            <input type="text" formControlName="city" class="cg mt-0" placeholder="Enter City"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+          </div>
+          <div *ngIf="ui.checkErrors(g['city'], f)" class="errors">
+            <p *ngIf="g['city'].errors?.['required']">
+              City is required
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="cg-input-group">
+            <label>Zip Code<span class="mendatory">*</span></label>
+            <input type="text" formControlName="zip" class="cg mt-0" placeholder="Enter Zip Code"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+          </div>
+          <div *ngIf="ui.checkErrors(g['zip'], f)" class="errors">
+            <p *ngIf="g['zip'].errors?.['required']">
+              Zip Code is required
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="cg-input-group">
+            <label>Referral Rate<span class="mendatory">*</span></label>
+            <input type="number" formControlName="referralRate" class="cg mt-0" placeholder="Enter Referral Rate"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+          </div>
+          <div *ngIf="ui.checkErrors(g['referralRate'], f)" class="errors">
+            <p *ngIf="g['referralRate'].errors?.['required']">
+              Referral Rate is required
+            </p>
+            <p *ngIf="g['referralRate'].errors?.['min']">
+              Referral Rate must be at least 1
+            </p>
+            <p *ngIf="g['referralRate'].errors?.['max']">
+              Referral Rate cannot exceed 999999.99
+            </p>
+          </div>
+        </div>
+
+
+      </div>
+      <button type="submit" class="cg primary mx-1" [ngClass]="waiting.save ? 'in-progress' : ''">
+        Save <span></span><span></span><span></span>
+      </button>
+      <button type="button" class="cg warning" (click)="modalRef.hide()">
+        Cancel
+      </button>
+    </form>
+  </div>
+</ng-template>

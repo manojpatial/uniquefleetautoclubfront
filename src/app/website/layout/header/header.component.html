@@ -1,0 +1,69 @@
+<div style="max-width: 1280px">
+  <div class="header-wrapper" [ngClass]="{ scrolled: isScrolled }">
+    <div class="logo-wrapper">
+      <img src="assets/images/logo.svg" routerLink="/home" style="cursor: pointer" />
+    </div>
+    <div class="navigations">
+      <div class="naviataion-links">
+        <div class="link" routerLink="/home" routerLinkActive="active-link">
+          Home
+        </div>
+
+        <div class="link" routerLink="/service-station" routerLinkActive="active-link">
+          Services
+        </div>
+        <!-- <div
+          class="link"
+          routerLink="/subscription"
+          routerLinkActive="active-link"
+        >
+          Plans
+        </div> -->
+        <div class="link" routerLink="/about-us" routerLinkActive="active-link">
+          About Us
+        </div>
+
+        <div class="link" routerLink="/contact-us" routerLinkActive="active-link">
+          Contact Us
+        </div>
+      </div>
+      <span class="separate-line"></span>
+      <div class="login-and-signup">
+        <div class="login-link active-ligin" *ngIf="api.isAuthenticated()" (click)="doUserRedirects()">
+          My Portal
+        </div>
+        <div class="login-link" routerLink="/signup" *ngIf="!api.isAuthenticated()" routerLinkActive="active-link">
+          SIGNUP
+        </div>
+        <div class="login-link active-ligin" routerLink="login" *ngIf="!api.isAuthenticated()">
+          LOGIN
+        </div>
+      </div>
+    </div>
+    <div class="menu-icon menu-icon-open" (click)="showMenuIcon()" [class.menu-icon-open]="menuIcon">
+      <div class="box box1"></div>
+      <div class="box box2"></div>
+      <div class="box box3"></div>
+    </div>
+    <div class="menu-links" [class.menu-links-open]="menuIcon">
+      <div class="link" routerLink="/">Home</div>
+      <div class="link" routerLink="/subscription">Subscription</div>
+      <div class="link" routerLink="/about-us" routerLinkActive="active-link">
+        About Us
+      </div>
+      <div class="link" routerLink="/contact-us" routerLinkActive="active-link">
+        Contact Us
+      </div>
+
+      <div class="link active-ligin" *ngIf="api.isAuthenticated()" (click)="doUserRedirects()">
+        My Portal
+      </div>
+      <div class="link" routerLink="/signup" *ngIf="!api.isAuthenticated()">
+        SIGNUP
+      </div>
+      <div class="link active-ligin" routerLink="login" *ngIf="!api.isAuthenticated()">
+        LOGIN
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,10 @@
+<span class="star-rating">
+  <ng-container *ngFor="let _ of [].constructor(maxRating); let i = index">
+    <ng-container *ngIf="i < rating; else emptyStar">
+      <i class="fas fa-star filled-star"></i>
+    </ng-container>
+    <ng-template #emptyStar>
+      <i class="far fa-star"></i>
+    </ng-template>
+  </ng-container>
+</span>

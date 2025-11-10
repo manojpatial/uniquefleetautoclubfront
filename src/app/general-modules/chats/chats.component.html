@@ -1,0 +1,119 @@
+<div class="row no-gutters mb-1 d-flex justify-space-between">
+    <div class="col-md-3">
+        <!-- <h1 class="title">IN APP CHATS</h1> -->
+    </div>
+    <!--<div class="col d-flex align-items-center justify-content-end">
+        <button *ngIf="usersList" class="cg primary" (click)="confirmDelModal(confirmDel)">Delete All </button>
+    </div>-->
+</div>
+<div class="row no-gutters">
+    <div class="col-md-3 pad-right-zero">
+        <div class="cg-input-group mb-1">
+            <div class="group">
+                <div class="pre">
+                    <button class="cg secondary">
+                        <i class="fa fa-search"></i>
+                    </button>
+                </div>
+                <input type="text" class="cg" [(ngModel)]="searchKeyword" (ngModelChange)="searchKeywordChange($event)"
+                    [ngModelOptions]="{ standalone: true }" placeholder="Search" />
+            </div>
+        </div>
+        <div class="students-list" #usersListTemplate>
+            <ng-container *ngIf="usersList.length == 0">
+                <div class="image-wrapper"><img src="/assets/images/rolling-main.svg" alt="" /></div>
+            </ng-container>
+            <ng-container *ngIf="usersList.length > 0">
+                <!-- <div class="tile" [class.active]="selectedUserIndex == getUserIndex(d.id)"
+                    *ngFor="let d of usersList | filter: this.searchKeyword; let i = index"
+                    (click)="loadUserMessages(d.id)"> -->
+                    <!-- <img class="thumbnail-image" [defaultImage]="spinnerSVG" [lazyLoad]="ds.userProfileImageUrl(d.id) + '?' + d.updated_at" /> -->
+                    <!-- <img class="thumbnail-image" src="/assets/images/user.jpg" /> -->
+                    <!-- <div class="details">
+                        <div class="name-last-sms">{{currentUser(i)}}
+                            {{ firstName }} {{ lastName }} ({{
+                            userType
+                            }})
+                            <p *ngIf="d.lastMessage != null" class="text-block">{{ checkLength(d.lastMessage)}}</p>
+                            <p *ngIf="d.lastMessage === null">No SMS Sent</p>
+
+                        </div> -->
+                        <!-- <div class="time-notification">
+                            <h3 *ngIf="d.lastMessage != null">{{ getTime(d.createdAt) }}</h3>
+                            <p class="color-block" *ngIf="getCount(d.id) > 0 && getCount(d.id) < 10">
+                                <span>0{{ getCount(d.id) }} </span>
+                            </p>
+                            <p class="color-block" *ngIf="getCount(d.id) > 9"><span>+9</span></p>
+                        </div> -->
+                    <!-- </div>
+                </div>
+            </ng-container>
+        </div> -->
+    <!-- </div> -->
+    <div class="col-md-9">
+        <div class="messages-list" #messagesListTemplate>
+            <div class="message" [class]="d.created_by?.userType" *ngFor="let d of userMessages; let i = index">
+                <p class="body">{{ d.message }}</p>
+                <div class="meta">
+                    <div>
+                        <div [ngClass]="{ 'single-chat-delete': d.fromId === this.api.user.id }"><i
+                                *ngIf="d.fromId === this.api.user.id" class="fas fa-trash-alt"
+                                (click)="confirmMessageDeleteModal(confirmSmsDel, i)"></i></div>
+                    </div>
+                    <div>
+                        <p class="sms-time">{{ getTiming(d.created_at) }}</p>
+                    </div>
+                </div>
+            </div>
+            <h1 *ngIf="this.selectedUserIndex >= 0 && this.userMessages.length === 0">NO MESSAGES FOUND</h1>
+            <h1 *ngIf="this.selectedUserIndex < 0">Select User to View Messages</h1>
+        </div>
+        <div class="new-message-container" *ngIf="this.selectedUserIndex >= 0">
+            <!-- <ng-container *ngIf="messageUserList[selectedUserIndex].studentPhone"> -->
+            <ng-container>
+                <!-- <input type="text" class="cg mb-1" [(ngModel)]="newMessage.phoneNumber" [readonly]="true"> -->
+                <div class="send-sms-container">
+                    <div class="text-area">
+                        <textarea [(ngModel)]="newMessage.message" [rows]="3" maxlength="500" class="cg new-message"
+                            placeholder="Write here..."></textarea>
+                        <span style="text-align: right; float: right">{{ newMessage.message.length }}/500</span>
+                    </div>
+                    <button class="btn cg primary" [disabled]="waiting.sendMessage"
+                        [class.in-progress]="waiting.sendMessage" (click)="sendMessage()">Send
+                        <span></span><span></span><span></span></button>
+                </div>
+            </ng-container>
+            <!-- <ng-container *ngIf="!messageUserList[selectedUserIndex].studentPhone">
+                <h1>No Contacts Available for this Student</h1>
+            </ng-container> -->
+        </div>
+    </div>
+<!-- </div> -->
+<ng-template #confirmDel>
+    <div class="modal-body text-center">
+        <h2 class="primary">Confirmation</h2>
+        <p>Do you want to delete all messages?</p>
+        <button [disabled]="saveLoading" [ngClass]="{ 'in-progress': saveLoading }" type="button"
+            class="cg danger btn-mr" (click)="delete()">
+            Yes
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <button type="button" class="cg warning" (click)="modalRef.hide()">No</button>
+    </div>
+</ng-template>
+<ng-template #confirmSmsDel>
+    <div class="modal-body text-center">
+        <h2 class="primary">Confirmation</h2>
+        <p>Do you want to delete message?</p>
+        <button [disabled]="saveLoading" [ngClass]="{ 'in-progress': saveLoading }" type="button"
+            class="cg danger btn-mr" (click)="deleteMessage()">
+            Yes
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <button type="button" class="cg warning" (click)="modalRef.hide()">No</button>
+    </div>
+</ng-template>

@@ -1,0 +1,195 @@
+<h1 class="title">User List</h1>
+<app-breadcrums [data]="breadCrum"></app-breadcrums>
+<div class="d-flex justify-content-between align-items-end">
+  <div class="cg-input-group">
+    <label>Name Or Email</label>
+    <div class="group">
+      <input type="text" class="cg post" [(ngModel)]="searchKeyword" (ngModelChange)="searchKeywordChange($event)"
+        placeholder="Name Or Email" />
+      <div class="post">
+        <button [disabled]="waiting.search" [ngClass]="waiting.search ? 'in-progress' : ''" type="button"
+          class="cg secondary" (click)="filters.page = 1; search()">
+          Search
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div>
+    <button type="button" class="cg primary" [routerLink]="['/superadmin/users/personal-info']"
+      [queryParams]="{ id: -1 }">
+      Add New
+    </button>
+  </div>
+</div>
+<div class="box">
+  <div class="table-responsive">
+    <table class="cg primary">
+      <thead class="sticky">
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <!-- <th>Contact No</th> -->
+          <th>Status</th>
+          <!-- <th>Address</th> -->
+          <th class="text-center">Actions</th>
+        </tr>
+      </thead>
+      <tbody *ngIf="dataStatus === 'fetching'" [appSkeletonTabelLoader]="loaderOptions"></tbody>
+
+      <tbody *ngIf="usersList.length > 0 && dataStatus === 'done'">
+        <tr *ngFor="let d of usersList; let i = index">
+          <td>{{ d.firstName }} {{ d.lastName }}</td>
+          <td>{{ d.email }}</td>
+          <!-- <td>{{ d.contact }}</td> -->
+          <td>
+            <div *ngIf="d.status === 'Inactive'" class="cg-badge warning">
+              Inactive
+            </div>
+            <div *ngIf="d.status === 'Active'" class="cg-badge success">
+              Active
+            </div>
+          </td>
+          <!-- <td>
+            <app-read-more
+              *ngIf="d.address !== null"
+              [text]="d.address"
+              [maxLength]="50"
+            ></app-read-more>
+          </td> -->
+          <td class="d-flex justify-content-center align-items-center cg-button-group">
+            <button class="cg sm primary ms-1" type="button " [routerLink]="['/superadmin/users/personal-info']"
+              [queryParams]="{ id: d.id }">
+              <i class="fa fa-edit"></i>
+            </button>
+            <button type="button" class="cg status-btn sm success ms-1" (click)="
+                statusConfirmingModal(changeStatusActive, d.id, i, 'Active')
+              " style="width: 110px">
+              Activate
+            </button>
+            <button type="button" class="cg status-btn sm warning ms-1" (click)="
+                statusConfirmingModal(changeStatusDeactive, d.id, i, 'Inactive')
+              " style="width: 110px">
+              Deactivate
+            </button>
+            <button class="cg danger sm ms-1" type="button" (click)="confirmDelModal(confirmDel, i)">
+              <i class="fa fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+      <tbody *ngIf="dataStatus === 'done' && usersList.length === 0">
+        <tr>
+          <td colspan="10">
+            <app-no-data-found></app-no-data-found>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<app-ipagination [pagination]="pagination" [activePage]="filters.page" (pageChangeEvent)="setPagination($event)"
+  *ngIf="dataStatus === 'done'"></app-ipagination>
+
+<ng-template #addForm>
+  <div class="modal-body">
+    <h2 class="modal-title text-center">{{ modalTitle }}</h2>
+    <form [formGroup]="newUserForm" (ngSubmit)="save(f)" #f="ngForm">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="cg-input-group">
+            <label>Name <span class="mendatory">*</span></label>
+            <input formControlName="firstName" class="cg mt-0" placeholder="Name"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+          </div>
+          <div *ngIf="ui.checkErrors(g['firstName'], f)" class="errors">
+            <p *ngIf="g['firstName'].errors?.['required']">Name is required</p>
+          </div>
+        </div>
+
+        <div class="col-md-12">
+          <div class="cg-input-group">
+            <label>Email<span class="mendatory">*</span></label>
+            <input formControlName="email" class="cg mt-0" placeholder="Enter Email Address"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+          </div>
+          <div *ngIf="ui.checkErrors(g['email'], f)" class="errors">
+            <p *ngIf="g['email'].errors?.['required']">Email is required</p>
+          </div>
+        </div>
+
+        <div class="col-md-12">
+          <div class="cg-input-group">
+            <label>Phone Number<span class="mendatory">*</span></label>
+            <input formControlName="phone" class="cg mt-0" placeholder="Enter Phone Number"
+              [ngClass]="{ 'form-submitted': f.submitted }" />
+          </div>
+          <div *ngIf="ui.checkErrors(g['phone'], f)" class="errors">
+            <p *ngIf="g['phone'].errors?.['required']">
+              Phone Number is required
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="cg primary btn-mr me-2" [disabled]="saveLoading"
+        [ngClass]="saveLoading ? 'in-progress' : ''">
+        Save <span></span><span></span><span></span>
+      </button>
+      <button type="button" class="cg danger" (click)="cancelButton(f)">
+        Cancel
+      </button>
+    </form>
+  </div>
+</ng-template>
+
+<ng-template #confirmDel>
+  <div class="modal-body text-center">
+    <p>Are you sure that you want to delete user?</p>
+    <button type="button" class="cg sm danger" (click)="modalRef.hide()">
+      No
+    </button>
+    <button [disabled]="waiting.save" [ngClass]="{ 'in-progress': waiting.save }" type="button"
+      class="cg primary sm ms-2" (click)="delete()">
+      Yes
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</ng-template>
+<ng-template #changeStatusActive>
+  <div class="modal-body text-center">
+    <h2 class="primary">Confirmation</h2>
+    <p>Are you sure that you want change the status to Active?</p>
+    <button type="button" class="cg danger sm" (click)="modalRef.hide()">
+      No
+    </button>
+    <button type="button" class="cg primary sm ms-2" (click)="changeStatusToActive()"
+      [disabled]="waiting.userStatus[this.selectedIndex]"
+      [ngClass]="waiting.userStatus[this.selectedIndex] ? 'in-progress' : ''">
+      <div class="loading-dots">
+        Yes <span></span><span></span><span></span>
+      </div>
+    </button>
+  </div>
+</ng-template>
+<ng-template #changeStatusDeactive>
+  <div class="modal-body text-center">
+    <h2 class="primary">Confirmation</h2>
+    <p>Are you sure that you want change the status to Deactivate?</p>
+    <button type="button" class="cg danger sm btn-mr" (click)="modalRef.hide()">
+      No
+    </button>
+    <button type="button" class="cg primary sm ms-2" (click)="changeStatusToInactive()"
+      [disabled]="waiting.userStatus[this.selectedIndex]"
+      [ngClass]="waiting.userStatus[this.selectedIndex] ? 'in-progress' : ''">
+      <div class="loading-dots">
+        Yes <span></span><span></span><span></span>
+      </div>
+    </button>
+  </div>
+</ng-template>
